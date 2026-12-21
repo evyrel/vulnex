@@ -186,6 +186,7 @@ it("keeps analytics scoped to the selected report and project", async () => {
 	const row = {
 		id: 3,
 		project: "one",
+		comparison: { state: "incompatible", reason: "scope", unverified: 2 },
 		stamp: 10,
 		total: 2,
 		parsed: 2,
@@ -205,6 +206,8 @@ it("keeps analytics scoped to the selected report and project", async () => {
 	render(<App />);
 	fireEvent.click(screen.getByText("Analytics"));
 	await screen.findByText("Quality · 2");
+	expect(screen.getByText(/File selection changed/)).toBeTruthy();
+	expect(screen.queryByText(/Absent on recheck/)).toBeNull();
 	fireEvent.change(screen.getByLabelText("Audit"), { target: { value: "2" } });
 	await screen.findByText("Quality · 1");
 	fireEvent.change(screen.getByLabelText("Project"), {

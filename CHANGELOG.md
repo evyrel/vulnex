@@ -10,3 +10,4 @@
 - Parse C, C++ and Go, measure function spans and inspect local return paths.
 - Separate repeated Cargo matches and display saved scan summaries by project.
 - Record Apache-2.0 terms and the locked dependency inventory.
+- Inspect overwritten scalar values in Rust and compare source findings with the prior project report under matching coverage.

@@ -14,7 +14,7 @@ Choose a folder, select review categories and inspect a report without building 
 
 - Select quality, security, architecture and dependency checks independently.
 - Inspect line ranges, sort and search findings, and review Cargo graph counts.
-- Reopen the latest 20 local reports and inspect analytics by project and audit.
+- Reopen the latest 20 local reports and inspect analytics by project and audit. Compare source findings with the immediately preceding compatible run. An incompatible predecessor blocks comparison.
 - Switch between English and Russian and follow the system, light or dark theme.
 
 ## supported languages
@@ -65,7 +65,7 @@ A clean report cannot establish safety. There is no complete type, macro or inte
 
 ## roadmap
 
-Extend symbol resolution and data flow, compare compatible audits, validate offline catalog updates and verify platform installers.
+Extend symbol resolution and data flow, validate offline catalog updates and verify [platform installers](docs/distribution.md).
 
 ## contributing
 

@@ -1,7 +1,15 @@
 import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 
+type Comparison =
+	| { state: "compared"; added: number; unchanged: number; resolved: number }
+	| {
+			state: "incompatible";
+			reason: "scope" | "revision" | "project" | "profile" | "incomplete";
+			unverified: number;
+	  };
 type Summary = {
+	comparison?: Comparison;
 	project: string;
 	id: number;
 	stamp: number;
@@ -41,6 +49,20 @@ export function Analytics({ project, ru }: { project?: string; ru: boolean }) {
 	const active = chosen ?? projects[0];
 	const rows = data.filter((s) => s.project === active);
 	const row = rows.find((s) => s.id === scan) ?? rows[0];
+	const comparison = row?.comparison;
+	const reasons = {
+		scope: l("Изменился список проверяемых файлов", "File selection changed"),
+		profile: l(
+			"Изменены категории или порог",
+			"Categories or threshold changed",
+		),
+		revision: l("Различаются версии анализа", "Analysis versions differ"),
+		project: l("Проекты различаются", "Different projects"),
+		incomplete: l(
+			"Один из аудитов неполный",
+			"At least one audit is incomplete",
+		),
+	};
 	const totals = [
 		[l("Безопасность", "Security"), row?.categories.security],
 		[l("Архитектура", "Architecture"), row?.categories.architecture],
@@ -107,6 +129,30 @@ export function Analytics({ project, ru }: { project?: string; ru: boolean }) {
 						{l("Сведения", "Info")} · {row.severities.info ?? "—"} 
 						{l("Низкая важность", "Low severity")} · {row.severities.low ?? "—"}
 					</p>
+					{comparison && (
+						<section>
+							<h2>
+								{l(
+									"Замечания к коду с прошлого аудита",
+									"Source findings since previous audit",
+								)}
+							</h2>
+							{comparison.state === "compared" ? (
+								<p>
+									{l("Новые", "New")} · {comparison.added} 
+									{l("Без изменений", "Unchanged")} · {comparison.unchanged} 
+									{l("Нет при повторной проверке", "Absent on recheck")} ·{" "}
+									{comparison.resolved}
+								</p>
+							) : (
+								<p>
+									{reasons[comparison.reason]} ·{" "}
+									{l("Без подтверждения", "Unverified")} ·{" "}
+									{comparison.unverified}
+								</p>
+							)}
+						</section>
+					)}
 					<h2>{l("Файлы с замечаниями", "Files with findings")}</h2>
 					{row.files.map(([file, n]) => (
 						<p key={file}>

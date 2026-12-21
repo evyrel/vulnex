@@ -233,3 +233,63 @@ fn binding_flow_requires_all_paths_and_preserves_evidence() {
         check("число=3;").findings[0].fingerprint
     );
 }
+
+#[test]
+fn compare_only_full_matching_scopes_and_count_duplicates() {
+    use quality::comparison::{Baseline, Comparison, Reason};
+    let d = tempfile::tempdir().unwrap();
+    let file = d.path().join("one.rs");
+    let cancel = AtomicBool::new(false);
+    let run = |path: &std::path::Path, content: &str| {
+        fs::write(path, content).unwrap();
+        Snapshot::load(d.path(), &cancel)
+            .unwrap()
+            .run(80, &cancel, |_| {})
+            .unwrap()
+    };
+    let first = run(&file, "fn f(){let _=a.parse();let _=a.parse();}");
+    let previous = Baseline::from(&first);
+    let mut next = run(&file, "fn f(){\nlet _=a.parse();let _=b.parse();}");
+    assert_eq!(
+        Baseline::from(&next).compare(&previous),
+        Comparison::Compared {
+            added: 1,
+            unchanged: 1,
+            resolved: 1
+        }
+    );
+    next.threshold = 100;
+    assert_eq!(
+        Baseline::from(&next).compare(&previous),
+        Comparison::Incompatible {
+            reason: Reason::Profile,
+            unverified: 2
+        }
+    );
+    next.threshold = 80;
+    next.revision = "other".into();
+    assert_eq!(
+        Baseline::from(&next).compare(&previous),
+        Comparison::Incompatible {
+            reason: Reason::Revision,
+            unverified: 2
+        }
+    );
+    let invalid = run(&file, "fn f(");
+    assert_eq!(
+        Baseline::from(&invalid).compare(&previous),
+        Comparison::Incompatible {
+            reason: Reason::Incomplete,
+            unverified: 2
+        }
+    );
+    fs::remove_file(file).unwrap();
+    let moved = run(&d.path().join("renamed.rs"), "fn g(){}");
+    assert_eq!(
+        Baseline::from(&moved).compare(&previous),
+        Comparison::Incompatible {
+            reason: Reason::Scope,
+            unverified: 2
+        }
+    );
+}

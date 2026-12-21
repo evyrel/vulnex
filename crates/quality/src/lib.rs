@@ -1,5 +1,6 @@
 mod bindings;
 mod cargo;
+pub mod comparison;
 mod flow;
 mod language;
 mod policy;
@@ -39,6 +40,8 @@ pub struct Report {
     #[serde(default)]
     pub snapshot_id: String,
     #[serde(default)]
+    pub scope_id: String,
+    #[serde(default)]
     pub started: u64,
     #[serde(default)]
     pub finished: u64,
@@ -66,7 +69,7 @@ pub struct Report {
     pub threshold: usize,
     pub findings: Vec<Finding>,
 }
-#[derive(Clone, Copy, Debug, Deserialize, Serialize)]
+#[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq)]
 pub struct Profile {
     pub security: bool,
     pub architecture: bool,
@@ -339,11 +342,21 @@ impl Snapshot {
         if sources.is_empty() && manifests.is_empty() {
             return Err("scope");
         }
+        let mut scope = blake3::Hasher::new();
+        for (file, _, _) in sources {
+            scope.update(file.as_bytes()).update(&[0]);
+        }
+        for (file, is_lock, _) in manifests {
+            scope
+                .update(file.as_bytes())
+                .update(&[1, u8::from(*is_lock)]);
+        }
         let mut parser = Parser::new();
         let mut active = None;
         let mut r = Report {
             started: now(),
             revision: "2.0-b2".into(),
+            scope_id: scope.finalize().to_hex().to_string(),
             ignored_files: self.report.ignored_files,
             snapshot_id: self.report.snapshot_id.clone(),
             reasons: self.report.reasons.clone(),

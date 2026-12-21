@@ -1,6 +1,6 @@
 # development status
 
-## previous desktop milestone
+## historical desktop milestone
 
 The earlier version ran six Rust syntax checks and read Cargo manifests and lockfiles. The four categories are independently selectable. See [coverage](rule-coverage.md), [the three-record catalog](advisories.md), [privacy](privacy.md) and [the execution model](architecture.md). Security entries are manual review observations. Dependency reviews are always partial.
 
@@ -30,14 +30,20 @@ At f8c11a0 the [four CI jobs](https://github.com/evyrel/vulnex/actions/runs/5070
 
 First address reload, identity, coverage, cancellation and persistence. Then extend language adapters and bounded control-flow analysis. Verify with synthetic projects before any visual redesign or distribution work. The owner selected Apache-2.0. Publication remains subject to the history, assets, dependency and CI checks.
 
-## current verification
+## four-language verification
 
 The [snapshot and persistence checks](https://github.com/evyrel/vulnex/actions/runs/50833532727) passed across the four CI runners. The next iteration adds C, C++ and Go parsing, local return analysis, per-lock matches, per-report analytics and nine masked WebKit captures. On Intel macOS, 17 Rust tests and three renderer tests passed. The separate debug benchmark processed 200 files with 20,000 single-line functions in 2.656 seconds in one run. This includes snapshot creation and parsing. It excludes SQLite and the window. Different machine load and rule sets preclude a direct speed comparison.
 
-Remaining work includes symbol resolution, richer flow analysis, per-file coverage, compatible history comparison, external data updates, redesigned navigation and tested installers. No stable release is available.
+Remaining work includes symbol resolution, richer flow analysis, per-file coverage, external data updates, redesigned navigation and tested installers. No stable release is available.
 
 ## binding flow and desktop packaging
 
 Added a Rust binding analysis for scalar initializers and a separate branch-join regression test. The renderer suite now has five tests including history pagination and analytics isolation. The Intel macOS native run at the preceding UI milestone completed 34 steps with the real system picker, an isolated SQLite store and masked screenshots. A read-only check after deletion returned zero rows. The picker required repeated confirmations. The previous 24-step results above are historical.
 
 See [candidate packaging](distribution.md) for the manual workflow. An automated build alone does not verify installation or authorize a stable release.
+
+## comparison verification
+
+The current local suite passed 20 Rust tests plus five UI tests. Tests cover different projects, duplicate observations, profile and revision mismatch, invalid syntax, renamed inputs and an incompatible report between two completed reports. The comparison covers source observations only. The default dependency review remains partial with the bundled catalog, so use a complete source-only profile to compare compatible reports. No missing observation is treated as proof of a repair.
+
+The [manual packaging run](https://github.com/evyrel/vulnex/actions/runs/50836989603) targets 24cf49f, before the comparison change. The Apple Silicon DMG passed SHA-256 and disk image verification. This does not establish installation or runtime behavior.
