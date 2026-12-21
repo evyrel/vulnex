@@ -1,0 +1,29 @@
+{
+	"productName": "VULNEX",
+	"identifier": "engineering.evyrel.vulnex",
+	"build": { "beforeBuildCommand": "npm run build", "frontendDist": "../dist" },
+	"app": {
+		"windows": [
+			{
+				"title": "VULNEX",
+				"width": 1120,
+				"height": 760,
+				"minWidth": 720,
+				"minHeight": 520,
+				"dragDropEnabled": false
+			}
+		],
+		"security": {
+			"csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'; frame-src 'none'"
+		}
+	},
+	"bundle": {
+		"active": true,
+		"icon": [
+			"icons/32x32.png",
+			"icons/128x128.png",
+			"icons/icon.icns",
+			"icons/icon.ico"
+		]
+	}
+}

@@ -1,0 +1,6 @@
+[workspace]
+members = ["src-tauri","crates/quality"]
+resolver = "2"
+
+[profile.dev]
+debug = 0
