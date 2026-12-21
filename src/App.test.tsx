@@ -31,7 +31,7 @@ it("persists onboarding and reviews a chosen snapshot through IPC", async () => 
 	click("Start audit");
 	await screen.findByText("Open report");
 	click("Open report");
-	expect(screen.getByText(/Names and code hidden/)).toBeTruthy();
+	expect(await screen.findByText(/Names and code hidden/)).toBeTruthy();
 	click("Back");
 	vi.mocked(invoke).mockResolvedValueOnce([]);
 	click("History");

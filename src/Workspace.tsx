@@ -44,9 +44,13 @@ export function Workspace({
 	const [limit, change] = useState(Number(localStorage.limit) || 80);
 	const [confirm, ask] = useState(false);
 	useEffect(() => {
+		if (page !== 1) setRows([]);
 		open(undefined);
 		ask(false);
 		choose(false);
+		setError("");
+	}, [page]);
+	useEffect(() => {
 		if (page === 1 && !busy) {
 			let live = true;
 			invoke<Entry[]>("history", { clear: false })
