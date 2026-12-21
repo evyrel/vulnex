@@ -1,6 +1,13 @@
 ![VULNEX](assets/wordmark.svg)
 
-VULNEX is a local desktop code quality review tool by EVYREL Engineering. This private development build supports Rust folders and two syntax-based quality checks.
+VULNEX is an offline desktop review tool by EVYREL Engineering. This private development build reads Rust source, Cargo manifests and lockfiles in a selected folder.
+
+## What runs
+
+- Six [Rust syntax checks](docs/rule-coverage.md) cover function size, arity, discarded parse results, module breadth, explicit unsafe blocks and debug output. Security observations require human review.
+- A Cargo graph reports packages, unique edges, maximum outgoing degree, cyclic groups and ambiguous or missing references.
+- The [offline catalog](docs/advisories.md) contains three published RustSec records for idna, regex and time. Dependency reviews always show partial coverage.
+- English and Russian UI, system/light/dark themes, cancellation, search, sorting and local SQLite history.
 
 ## Try it
 
@@ -12,15 +19,15 @@ npm run build
 cargo run --locked -p vulnex
 ```
 
-Choose English or Russian and a system, dark or light theme. Set the maximum function length to 10 in Settings. On Home choose **Add your project here → Folder**, select `tests/fixtures/positive`, then **Start audit → Open report**. The expected results are one 11-line function and one seven-parameter list. The negative fixture should produce no findings.
+Choose a theme and language. On Home choose **Add your project here → Folder** and select `tests/fixtures/workspace`. Keep all categories enabled. Choose **Start audit → Open report**. The synthetic example should show two Rust observations, one resolved dependency edge and one advisory match. Open a finding or advisory for its details. Use History to reopen a report.
 
-The snapshot stays in memory. Use Replace to read a changed folder again. Search by rule, file identifier or title, sort by line, and select a finding for details. History retains the latest 20 reports. Clear them in Settings.
+The snapshot stays in memory. Use Replace to read a changed folder again. History retains the latest 20 reports. Clear them in Settings.
 
 ## Scope
 
-The app reads Rust files without building them. It masks paths and omits source excerpts. Partial results indicate skipped inputs, parse errors or limits. Review [rule coverage](docs/rule-coverage.md), [privacy](docs/privacy.md), [architecture](docs/architecture.md) and [verification status](docs/development-status.md) before use.
+The application does not compile, execute, modify or upload selected code. It masks paths and omits source snippets. Catalog matches include public package and version metadata. No secret values are collected. No ZIP or GitHub input, file watcher, history comparison, online advisory updates or non-Rust grammars are available. A quiet report cannot establish security.
 
-No archive or remote import, file watcher, history comparison, dependency analysis or security assessment is available. No installers are published. Platform support remains under validation.
+See [privacy](docs/privacy.md), [architecture](docs/architecture.md) and [verification status](docs/development-status.md). No installers are published.
 
 ## Checks
 

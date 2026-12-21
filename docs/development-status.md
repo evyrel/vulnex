@@ -21,3 +21,9 @@ No ZIP, GitHub input, drag and drop, watcher, history comparison, source viewer,
 ## UI test environment
 
 Moved jsdom initialization out of the worker handshake and added component cleanup. Two consecutive local runs have passed on the project volume. The test covers the renderer with mocked IPC. A separate native smoke check is required for the system picker and SQLite.
+
+## Cargo and Rust review milestone
+
+The previous scope description above applies to d1326d0. Current builds add four syntax checks, category selection, manifest parsing, per-lockfile graph summaries and limited offline matching. Dependency coverage is always partial. See rule-coverage.md and advisories.md for exact boundaries.
+
+Biome and the production frontend build passed, with the existing Lucide directive warnings. Vitest passed three consecutive local runs on the project volume. An invalid SemVer test string was corrected to exercise the prerelease exclusion. Native UI and the final test matrix are being checked separately.

@@ -252,3 +252,18 @@ progress {
 		margin-top: 22px;
 	}
 }
+.cargo {
+	border-block: 1px solid var(--edge);
+	padding: 14px 0;
+}
+.cargo p {
+	margin: 6px 0;
+}
+.cargo summary {
+	color: var(--accent);
+	cursor: pointer;
+	overflow-wrap: anywhere;
+}
+.cargo summary:focus-visible {
+	outline: 2px solid var(--accent);
+}

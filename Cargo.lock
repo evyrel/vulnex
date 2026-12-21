@@ -2319,9 +2319,11 @@ version = "0.1.0"
 dependencies = [
  "blake3",
  "cap-std",
+ "semver",
  "serde",
  "serde_json",
  "tempfile",
+ "toml",
  "tree-sitter",
  "tree-sitter-rust",
 ]

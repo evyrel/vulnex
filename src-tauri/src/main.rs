@@ -1,5 +1,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
-use quality::{Report, Snapshot};
+use quality::{Profile, Report, Snapshot};
 use rusqlite::Connection;
 use std::sync::{
     atomic::{AtomicBool, Ordering},
@@ -87,6 +87,7 @@ async fn job(
     app: AppHandle,
     action: String,
     threshold: usize,
+    profile: Profile,
     progress: Channel<usize>,
 ) -> Result<serde_json::Value> {
     let work = app.state::<Arc<Work>>().inner().clone();
@@ -111,17 +112,20 @@ async fn job(
                     .into_path()
                     .map_err(|_| "folder")?;
                 let s = Snapshot::load(&path, &worker.cancel)?;
-                let summary = serde_json::to_value(s.summary()).map_err(|_| "folder")?;
+                let mut summary = serde_json::to_value(s.summary()).map_err(|_| "folder")?;
+                summary["cargoFiles"] = s.cargo_files().into();
                 *slot = Some(s);
                 Ok(summary)
             }
             "run" => {
-                let r = slot
-                    .as_ref()
-                    .ok_or("folder")?
-                    .run(threshold, &worker.cancel, |n| {
+                let r = slot.as_ref().ok_or("folder")?.review(
+                    threshold,
+                    profile,
+                    &worker.cancel,
+                    |n| {
                         let _ = progress.send(n);
-                    })?;
+                    },
+                )?;
                 save(&mut db(&app)?, &r)?;
                 serde_json::to_value(r).map_err(|_| "storage")
             }

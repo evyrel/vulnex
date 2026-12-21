@@ -1,4 +1,7 @@
+mod cargo;
+mod policy;
 use cap_std::fs::Dir;
+pub use cargo::CargoReport;
 use serde::{Deserialize, Serialize};
 use std::{
     io::Read,
@@ -25,6 +28,10 @@ pub struct Finding {
 }
 #[derive(Default, Serialize, Deserialize, Debug)]
 pub struct Report {
+    #[serde(default)]
+    pub profile: Profile,
+    #[serde(default)]
+    pub cargo: Option<CargoReport>,
     pub project: String,
     pub status: String,
     pub files: usize,
@@ -35,7 +42,25 @@ pub struct Report {
     pub threshold: usize,
     pub findings: Vec<Finding>,
 }
+#[derive(Clone, Copy, Debug, Deserialize, Serialize)]
+pub struct Profile {
+    pub security: bool,
+    pub architecture: bool,
+    pub quality: bool,
+    pub dependencies: bool,
+}
+impl Default for Profile {
+    fn default() -> Self {
+        Self {
+            quality: true,
+            security: false,
+            architecture: false,
+            dependencies: false,
+        }
+    }
+}
 pub struct Snapshot {
+    manifests: Vec<(String, bool, String)>,
     report: Report,
     sources: Vec<(String, String)>,
     bytes: u64,
@@ -45,6 +70,9 @@ fn id(path: &Path) -> String {
     blake3::hash(path.as_os_str().as_encoded_bytes()).to_hex()[..16].to_owned()
 }
 impl Snapshot {
+    pub fn cargo_files(&self) -> usize {
+        self.manifests.len()
+    }
     pub fn summary(&self) -> &Report {
         &self.report
     }
@@ -61,6 +89,7 @@ impl Snapshot {
                 ..Default::default()
             },
             sources: vec![],
+            manifests: vec![],
             bytes: 0,
             entries: 0,
         };
@@ -68,7 +97,7 @@ impl Snapshot {
         if cancel.load(Ordering::Relaxed) {
             return Err("cancelled");
         }
-        if s.sources.is_empty() {
+        if s.sources.is_empty() && s.manifests.is_empty() {
             return Err(if s.report.skipped > 0 || s.report.limited {
                 "unreadable"
             } else {
@@ -76,7 +105,8 @@ impl Snapshot {
             });
         }
         s.sources.sort_by(|a, b| a.0.cmp(&b.0));
-        s.report.files = s.sources.len();
+        s.manifests.sort_by(|a, b| a.0.cmp(&b.0));
+        s.report.files = s.sources.len() + s.manifests.len();
         Ok(s)
     }
     fn collect(
@@ -135,8 +165,10 @@ impl Snapshot {
                 }
             } else if !kind.is_file() {
                 self.report.skipped += 1
-            } else if path.extension().is_some_and(|x| x == "rs") {
-                if self.sources.len() >= 2048 || self.bytes >= TOTAL {
+            } else if path.extension().is_some_and(|x| x == "rs")
+                || matches!(name.to_str(), Some("Cargo.toml" | "Cargo.lock"))
+            {
+                if self.sources.len() + self.manifests.len() >= 2048 || self.bytes >= TOTAL {
                     self.report.limited = true;
                     return;
                 }
@@ -153,7 +185,11 @@ impl Snapshot {
                     continue;
                 }
                 self.bytes += text.len() as u64;
-                self.sources.push((format!("{}.rs", id(&path)), text));
+                if path.extension().is_some_and(|x| x == "rs") {
+                    self.sources.push((format!("{}.rs", id(&path)), text));
+                } else {
+                    self.manifests.push((id(&path), name == "Cargo.lock", text));
+                }
             }
         }
     }
@@ -161,10 +197,30 @@ impl Snapshot {
         &self,
         threshold: usize,
         cancel: &AtomicBool,
+        progress: impl FnMut(usize),
+    ) -> Result<Report, &'static str> {
+        self.review(threshold, Profile::default(), cancel, progress)
+    }
+    pub fn review(
+        &self,
+        threshold: usize,
+        profile: Profile,
+        cancel: &AtomicBool,
         mut progress: impl FnMut(usize),
     ) -> Result<Report, &'static str> {
         if !(10..=500).contains(&threshold) {
             return Err("limit");
+        }
+        let rust = profile.quality || profile.architecture || profile.security;
+        let cargo = profile.architecture || profile.dependencies;
+        let sources = if rust { self.sources.as_slice() } else { &[] };
+        let manifests = if cargo {
+            self.manifests.as_slice()
+        } else {
+            &[]
+        };
+        if sources.is_empty() && manifests.is_empty() {
+            return Err("scope");
         }
         let mut parser = Parser::new();
         parser
@@ -172,14 +228,32 @@ impl Snapshot {
             .map_err(|_| "parser")?;
         let mut r = Report {
             project: self.report.project.clone(),
-            files: self.sources.len(),
+            profile,
+            files: sources.len() + manifests.len(),
             skipped: self.report.skipped,
             limited: self.report.limited,
             threshold,
             ..Default::default()
         };
         let start = Instant::now();
-        for (index, (file, text)) in self.sources.iter().enumerate() {
+        if cargo {
+            let mut c = CargoReport::default();
+            for (i, (_, lock, text)) in manifests.iter().enumerate() {
+                if cancel.load(Ordering::Relaxed) || start.elapsed().as_secs() >= 60 {
+                    r.limited = true;
+                    break;
+                }
+                let before = c.invalid;
+                let total = c.manifests + c.locks;
+                c.ingest(*lock, text, profile.architecture, profile.dependencies);
+                r.parsed += c.manifests + c.locks - total;
+                r.invalid += c.invalid - before;
+                progress(i + 1);
+            }
+            r.limited |= c.truncated;
+            r.cargo = Some(c);
+        }
+        for (index, (file, text)) in sources.iter().enumerate() {
             if cancel.load(Ordering::Relaxed) {
                 r.status = "cancelled".into();
                 return Ok(r);
@@ -212,11 +286,12 @@ impl Snapshot {
                     let first = n.start_position().row + 1;
                     let last = n.end_position().row + 1;
                     let rule = match n.kind() {
-                        "function_item" if last - first + 1 > threshold => {
+                        "function_item" if profile.quality && last - first + 1 > threshold => {
                             Some(("RS-LENGTH@1", last - first + 1, threshold))
                         }
                         "parameters"
-                            if n.parent().is_some_and(|p| p.kind() == "function_item")
+                            if profile.quality
+                                && n.parent().is_some_and(|p| p.kind() == "function_item")
                                 && n.named_child_count() > 6 =>
                         {
                             let mut c = n.walk();
@@ -226,7 +301,7 @@ impl Snapshot {
                                 .count();
                             (count > 6).then_some(("RS-PARAMS@1", count, 6))
                         }
-                        _ => None,
+                        _ => policy::review(n, bytes, profile),
                     };
                     if let Some((rule, measured, limit)) = rule {
                         if r.findings.len() >= 500 {
@@ -266,11 +341,17 @@ impl Snapshot {
                     }
                 }
             }
-            progress(index + 1);
+            progress(manifests.len() + index + 1);
         }
         r.status = if cancel.load(Ordering::Relaxed) {
             "cancelled"
-        } else if r.invalid + r.skipped > 0 || r.limited {
+        } else if r.invalid + r.skipped > 0
+            || r.limited
+            || profile.dependencies
+            || r.cargo
+                .as_ref()
+                .is_some_and(|c| c.unresolved > 0 || (c.manifests > 0 && c.locks == 0))
+        {
             "partial"
         } else {
             "completed"

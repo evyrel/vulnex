@@ -1,0 +1,163 @@
+use quality::{CargoReport, Profile, Report, Snapshot};
+use std::{fs, sync::atomic::AtomicBool};
+const ALL: Profile = Profile {
+    security: true,
+    quality: true,
+    architecture: true,
+    dependencies: true,
+};
+
+fn review(source: &str, profile: Profile) -> Report {
+    let dir = tempfile::tempdir().unwrap();
+    fs::write(dir.path().join("MASK_TEST.rs"), source).unwrap();
+    let stop = AtomicBool::new(false);
+    Snapshot::load(dir.path(), &stop)
+        .unwrap()
+        .review(80, profile, &stop, |_| {})
+        .unwrap()
+}
+#[test]
+fn syntax_rules_and_negative_controls() {
+    for (rule, yes, no) in [
+        (
+            "RS-UNSAFE-REVIEW@1",
+            "fn f(){unsafe { work(); }}",
+            "fn f(){ /* unsafe {} */ work(); }",
+        ),
+        (
+            "RS-DEBUG-OUTPUT@1",
+            "fn f(){std::dbg!(\"MASK_TEST\");}",
+            "fn f(){let _ = \"dbg!(x)\"; other::dbg!(x);}",
+        ),
+        (
+            "RS-PARSE-DISCARD@1",
+            "fn f(s:&str){let _ = s.parse::<i32>();}",
+            "fn f(s:&str){let value = s.parse::<i32>();}",
+        ),
+        (
+            "RS-MODULE-WIDTH@1",
+            "mod a; mod b; mod c; mod d; mod e; mod f; mod g; mod h; mod i;",
+            "mod a; mod b; mod c; mod d; mod e; mod f; mod g; mod h;",
+        ),
+    ] {
+        let r = review(yes, ALL);
+        assert_eq!(r.findings.len(), 1, "{rule}");
+        assert_eq!(r.findings[0].rule, rule);
+        assert!(!serde_json::to_string(&r).unwrap().contains("MASK"));
+        let r = review(no, ALL);
+        assert_eq!(r.invalid, 0);
+        assert!(r.findings.is_empty());
+    }
+    assert!(review("fn f(){dbg!(1);unsafe{work()}}", Profile::default())
+        .findings
+        .is_empty());
+}
+#[test]
+fn catalog_boundaries_and_provenance() {
+    for (name, v, hit) in [
+        ("idna", "0.5.0", true),
+        ("idna", "1.0.0", false),
+        ("regex", "1.5.4", true),
+        ("regex", "1.5.5", false),
+        ("time", "0.2.6", false),
+        ("time", "0.2.7", true),
+        ("time", "0.2.23", false),
+        ("idna", "0.5.0-MASK-TEST", false),
+        ("unknown", "0.1.0", false),
+    ] {
+        let mut report = CargoReport::default();
+        let lock = format!("version=3\n[[package]]\nname='{name}'\nversion='{v}'");
+        report.ingest(true, &lock, true, true);
+        assert!(report.matches.is_empty());
+        report.ingest(
+            true,
+            &format!("{lock}\nsource='registry+https://github.com/rust-lang/crates.io-index'"),
+            true,
+            true,
+        );
+        assert_eq!(report.matches.len(), usize::from(hit), "{name} {v}");
+        assert_eq!(report.locks, 2);
+        assert!(!serde_json::to_string(&report).unwrap().contains("MASK"));
+    }
+}
+#[test]
+fn graph_resolves_only_unique_references() {
+    let mut report = CargoReport::default();
+    report.ingest(
+        true,
+        r#"version=4
+[[package]]
+name="a"
+version="1.0.0"
+dependencies=["b","b 2.0.0","unknown"]
+[[package]]
+name="b"
+version="1.0.0"
+[[package]]
+name="b"
+version="2.0.0"
+dependencies=["a"]
+"#,
+        true,
+        false,
+    );
+    assert_eq!(
+        (
+            report.packages,
+            report.edges,
+            report.unresolved,
+            report.cycles
+        ),
+        (3, 2, 2, 1)
+    );
+    assert_eq!(report.max_fanout, 1);
+}
+#[test]
+fn malformed_and_target_specific_metadata() {
+    let mut report = CargoReport::default();
+    report.ingest(
+        false,
+        "[workspace.dependencies]\na='1'\n[target.unix.dev-dependencies]\nb={path='MASK_TEST'}",
+        true,
+        true,
+    );
+    assert_eq!(report.declarations, 2);
+    report.ingest(false, "[dependencies", true, true);
+    report.ingest(
+        false,
+        "[package]\nname='test'\n[dependencies]\nx=12",
+        true,
+        true,
+    );
+    report.ingest(true, "version=99\npackage=[]", true, true);
+    assert_eq!(report.invalid, 3);
+    assert!(!serde_json::to_string(&report).unwrap().contains("MASK"));
+}
+#[test]
+fn actual_snapshot_and_history_compatibility() {
+    let stop = AtomicBool::new(false);
+    let dir =
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/workspace");
+    let snap = Snapshot::load(&dir, &stop).unwrap();
+    let mut progress = vec![];
+    let r = snap.review(80, ALL, &stop, |n| progress.push(n)).unwrap();
+    assert_eq!(progress, [1, 2, 3]);
+    assert_eq!(r.parsed, 3);
+    assert_eq!(r.status, "partial");
+    assert_eq!(r.findings.len(), 2);
+    let cargo = r.cargo.as_ref().unwrap();
+    assert_eq!(
+        (
+            cargo.edges,
+            cargo.cycles,
+            cargo.declarations,
+            cargo.matches.len()
+        ),
+        (1, 0, 1, 1)
+    );
+    let mut old = serde_json::to_value(r).unwrap();
+    old.as_object_mut().unwrap().remove("profile");
+    old.as_object_mut().unwrap().remove("cargo");
+    let restored: Report = serde_json::from_value(old).unwrap();
+    assert!(restored.profile.quality && !restored.profile.dependencies);
+}

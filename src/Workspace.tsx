@@ -11,7 +11,36 @@ type Finding = {
 	limit: number;
 	fingerprint: string;
 };
+const categories = [
+	"security",
+	"architecture",
+	"quality",
+	"dependencies",
+] as const;
+type Profile = Record<(typeof categories)[number], boolean>;
+type CargoSummary = {
+	manifests: number;
+	declarations: number;
+	locks: number;
+	packages: number;
+	edges: number;
+	unresolved: number;
+	max_fanout: number;
+	cycles: number;
+	checked: number;
+	unsupported: number;
+	matches: {
+		id: string;
+		package: string;
+		version: string;
+		fixed: string;
+		modified: string;
+	}[];
+};
 type Report = {
+	profile?: Profile;
+	cargo?: CargoSummary;
+	cargoFiles?: number;
 	project: string;
 	status: "completed" | "partial" | "cancelled" | "ready";
 	files: number;
@@ -40,7 +69,25 @@ export function Workspace({
 	const [chooser, choose] = useState(false);
 	const [rows, setRows] = useState<Entry[]>([]);
 	const [current, open] = useState<Report>();
-	const [quality, toggle] = useState(true);
+	const [profile, toggle] = useState<Profile>({
+		security: true,
+		architecture: true,
+		quality: true,
+		dependencies: true,
+	});
+	const [snapshot, setSnapshot] = useState({ rust: 0, cargo: 0 });
+	const selected = categories.some((key) => profile[key]);
+	const scope =
+		(profile.quality || profile.security || profile.architecture
+			? snapshot.rust
+			: 0) +
+		(profile.dependencies || profile.architecture ? snapshot.cargo : 0);
+	const labels = [
+		l("Безопасность", "Security"),
+		l("Архитектура", "Architecture"),
+		l("Качество", "Quality"),
+		l("Зависимости", "Dependencies"),
+	];
 	const [limit, change] = useState(Number(localStorage.limit) || 80);
 	const [confirm, ask] = useState(false);
 	useEffect(() => {
@@ -76,8 +123,13 @@ export function Workspace({
 			const data = await invoke<Report | null>("job", {
 				action,
 				threshold: limit,
+				profile,
 				progress,
 			});
+			if (action === "pick" && data) {
+				const cargo = data.cargoFiles ?? 0;
+				setSnapshot({ rust: data.files - cargo, cargo });
+			}
 			setProject(data ?? undefined);
 		} catch (e) {
 			if (e !== "dismissed" && e !== "cancelled") setError(String(e));
@@ -99,7 +151,10 @@ export function Workspace({
 		error === "storage"
 			? storage
 			: error === "empty"
-				? l("В папке нет файлов Rust", "No Rust files in folder")
+				? l(
+						"В папке нет файлов Rust или Cargo",
+						"No Rust or Cargo files in folder",
+					)
 				: l(
 						"Не удалось выполнить операцию. Проверьте доступ к папке и размер файлов.",
 						"Operation failed. Check folder access and file sizes.",
@@ -109,9 +164,18 @@ export function Workspace({
 			<div>
 				<strong>{states[r.status]}</strong>
 				<p>
-					Rust · {l("Разобрано", "Parsed")} {r.parsed}/{r.files} ·{" "}
-					{l("Замечания", "Findings")} {r.findings.length}
+					{l("Разобрано", "Parsed")} {r.parsed}/{r.files} ·{" "}
+					{l("Замечания", "Findings")}{" "}
+					{r.findings.length + (r.cargo?.matches.length ?? 0)}
 				</p>
+				{r.profile?.dependencies && (
+					<p>
+						{l(
+							"База неполная · 3 записи RustSec · 21.12.2026",
+							"Limited database · 3 RustSec entries · 2026-12-21",
+						)}
+					</p>
+				)}
 				{(r.skipped + r.invalid > 0 || r.limited) && (
 					<p>
 						{l("Пропуски", "Skipped")} {r.skipped} ·{" "}
@@ -133,7 +197,7 @@ export function Workspace({
 							: l("Выбор и чтение папки", "Selecting and reading folder")}
 					</h2>
 					<progress
-						max={project?.files}
+						max={scope || 1}
 						value={busy === "run" ? done : undefined}
 					/>
 					{busy === "run" && done}
@@ -154,9 +218,25 @@ export function Workspace({
 					<article>
 						{summary(current)}
 						<p>
-							#{current.project} · {l("Качество", "Quality")} ·{" "}
-							{current.threshold} {l("строк", "lines")}
+							#{current.project} ·{" "}
+							{categories
+								.map((k, i) => (current.profile?.[k] ? labels[i] : null))
+								.filter(Boolean)
+								.join(" · ") || labels[2]}
+							{current.profile?.quality !== false && (
+								<>
+									{" "}
+									· {current.threshold} {l("строк", "lines")}
+								</>
+							)}
 						</p>
+						{current.cargo && (
+							<CargoView
+								data={current.cargo}
+								profile={current.profile}
+								ru={ru}
+							/>
+						)}
 						<Details report={current} ru={ru} />
 					</article>
 				</>
@@ -255,7 +335,7 @@ export function Workspace({
 									{l("Папка", "Folder")} · #{project.project}
 								</h2>
 								<p>
-									Rust · {project.files} {l("файл(ов)", "files")}
+									Rust · {snapshot.rust}　 Cargo · {snapshot.cargo}
 								</p>
 								<div className="row">
 									<button type="button" onClick={() => choose(true)}>
@@ -277,28 +357,32 @@ export function Workspace({
 							</button>
 						)}
 						<div className="row options">
-							{[
-								l("Безопасность", "Security"),
-								l("Архитектура", "Architecture"),
-								l("Качество", "Quality"),
-								l("Зависимости", "Dependencies"),
-							].map((name, i) => (
+							{labels.map((name, i) => (
 								<label key={name}>
 									<input
 										type="checkbox"
-										checked={i === 2 && quality}
-										disabled={i !== 2}
-										onChange={(e) => toggle(e.target.checked)}
+										checked={profile[categories[i]]}
+										onChange={(e) =>
+											toggle({ ...profile, [categories[i]]: e.target.checked })
+										}
 									/>
 									{name}
 								</label>
 							))}
 						</div>
-						{!quality && <p>{l("Выберите категорию", "Choose a category")}</p>}
+						{selected && project && !scope && (
+							<p>
+								{l(
+									"Нет файлов для выбранных категорий",
+									"No files for selected categories",
+								)}
+							</p>
+						)}
+						{!selected && <p>{l("Выберите категорию", "Choose a category")}</p>}
 						<button
 							type="button"
 							className="primary"
-							disabled={!project || !quality || chooser}
+							disabled={!project || !scope || chooser}
 							onClick={() => job("run")}
 						>
 							{l("Начать аудит", "Start audit")}
@@ -323,10 +407,56 @@ function Details({ report, ru }: { report: Report; ru: boolean }) {
 	const [reverse, sort] = useState(false);
 	const [picked, pick] = useState<Finding>();
 	const l = (a: string, b: string) => (ru ? a : b);
-	const title = (f: Finding) =>
-		f.rule.startsWith("RS-LENGTH")
-			? l("Длинная функция", "Long function")
-			: l("Много параметров", "Many parameters");
+	const rules: Record<string, [string, string]> = {
+		"RS-LENGTH@1": [
+			l("Длинная функция", "Long function"),
+			l(
+				"Выделите самостоятельные шаги. Учитываются и комментарии.",
+				"Extract independent steps. The span includes comments.",
+			),
+		],
+		"RS-PARAMS@1": [
+			l("Много параметров", "Many parameters"),
+			l(
+				"Сгруппируйте связанные параметры. Проверьте внешний API.",
+				"Group related parameters. Check external API constraints.",
+			),
+		],
+		"RS-DEBUG-OUTPUT@1": [
+			l("Отладочный вывод", "Debug output"),
+			l(
+				"Проверьте, что в вывод не попадают личные данные. Значения скрыты. Макрос может быть переопределён.",
+				"Review output for private data. Values are hidden. The macro may be shadowed.",
+			),
+		],
+		"RS-UNSAFE-REVIEW@1": [
+			l("Блок unsafe", "Unsafe block"),
+			l(
+				"Проверьте и задокументируйте условия корректности. Наличие блока само по себе не доказывает ошибку.",
+				"Review and document the safety invariants. The block alone does not establish a defect.",
+			),
+		],
+		"RS-PARSE-DISCARD@1": [
+			l("Результат parse отброшен", "Discarded parse result"),
+			l(
+				"Обработайте результат явно. Тип метода не проверяется.",
+				"Handle the result explicitly. The method type is unresolved.",
+			),
+		],
+		"RS-MODULE-WIDTH@1": [
+			l("Много дочерних модулей", "Module fan-out"),
+			l(
+				"Проверьте границы модулей. Учитываются все конфигурации.",
+				"Review module boundaries. Counts include all configurations.",
+			),
+		],
+	};
+	const title = (f: Finding) => rules[f.rule]?.[0] ?? f.rule;
+	const review =
+		picked &&
+		["RS-DEBUG-OUTPUT@1", "RS-UNSAFE-REVIEW@1", "RS-PARSE-DISCARD@1"].includes(
+			picked.rule,
+		);
 	const items = report.findings
 		.filter((f) =>
 			(title(f) + f.file + f.rule).toLowerCase().includes(query.toLowerCase()),
@@ -334,12 +464,7 @@ function Details({ report, ru }: { report: Report; ru: boolean }) {
 		.sort((a, b) => (a.first - b.first) * (reverse ? -1 : 1));
 	return (
 		<>
-			<p>
-				{l(
-					"Только длина функций и число параметров. Имена и код скрыты.",
-					"Only function length and parameter count. Names and code hidden.",
-				)}
-			</p>
+			<p>{l("Имена и код скрыты.", "Names and code hidden.")}</p>
 			<div className="row">
 				<input
 					aria-label={l("Поиск", "Search")}
@@ -374,28 +499,85 @@ function Details({ report, ru }: { report: Report; ru: boolean }) {
 							{picked.file} · {picked.first}–{picked.last}
 						</p>
 						<p>
-							{l(
-								"Низкая важность · высокая уверенность",
-								"Low severity · high confidence",
-							)}
-						</p>
-						<strong>
-							{picked.measured} &gt; {picked.limit}
-						</strong>
-						<p>
-							{picked.rule.startsWith("RS-LENGTH")
-								? l(
-										"Выделите самостоятельные шаги в функции. Подсчёт включает комментарии.",
-										"Extract independent steps. The span includes comments.",
-									)
+							{review
+								? l("Сведения · ручная проверка", "Info · manual review")
 								: l(
-										"Сгруппируйте связанные параметры. Проверьте требования внешнего API.",
-										"Group related parameters. Check external API constraints.",
+										"Низкая важность · высокая уверенность",
+										"Low severity · high confidence",
 									)}
 						</p>
+						{!review && (
+							<strong>
+								{picked.measured} &gt; {picked.limit}
+							</strong>
+						)}
+						<p>{rules[picked.rule]?.[1]}</p>
 					</aside>
 				)}
 			</div>
 		</>
+	);
+}
+
+function CargoView({
+	data: d,
+	profile,
+	ru,
+}: {
+	data: CargoSummary;
+	profile?: Profile;
+	ru: boolean;
+}) {
+	const l = (a: string, b: string) => (ru ? a : b);
+	return (
+		<section className="cargo">
+			<h2>Cargo</h2>
+			<p>
+				Cargo.toml · {d.manifests}　{l("Объявления", "Declarations")} ·{" "}
+				{d.declarations}　Cargo.lock · {d.locks}
+			</p>
+			{d.locks === 0 ? (
+				<p>
+					{l(
+						"Нет прочитанного Cargo.lock. Версии неизвестны.",
+						"No readable Cargo.lock. Versions unknown.",
+					)}
+				</p>
+			) : (
+				<>
+					{profile?.architecture && (
+						<p>
+							{l("Пакеты", "Packages")} · {d.packages}　{l("Связи", "Edges")} ·{" "}
+							{d.edges}　{l("Макс. связей", "Max fan-out")} · {d.max_fanout}　
+							{l("Циклические группы", "Cyclic groups")} · {d.cycles}　
+							{l("Не разрешено", "Unresolved")} · {d.unresolved}
+						</p>
+					)}
+					{profile?.dependencies && (
+						<>
+							<p>
+								{l("Сверено", "Compared")} · {d.checked}　
+								{l("Вне покрытия", "Outside coverage")} · {d.unsupported}　
+								{l("Совпадения", "Matches")} · {d.matches.length}
+							</p>
+							{d.matches.map((a) => (
+								<details key={a.id + a.version}>
+									<summary>
+										{a.id} · {a.package} {a.version}
+									</summary>
+									<p>
+										{l(
+											"Сверьте применимость и совместимость обновления. Граница исправления",
+											"Review applicability and compatibility. Fixed boundary",
+										)}{" "}
+										· {a.fixed}　RustSec / OSV · {a.modified.slice(0, 10)}
+									</p>
+								</details>
+							))}
+						</>
+					)}
+				</>
+			)}
+		</section>
 	);
 }
