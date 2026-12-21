@@ -23,3 +23,9 @@ At d1326d0 a synthetic run on Intel macOS took 1.313 seconds to load and measure
 An instrumented Intel macOS build completed all 24 steps of tests/native/macos.sh. It used the system folder picker with the synthetic workspace, the Rust worker, the limited catalog and isolated SQLite storage. The report showed three parsed files, two Rust observations, one resolved edge and one matching advisory. Reopening the report and deleting history worked. A separate read-only query found zero remaining rows. The first driver crashed while confirming the panel and the second stalled before selecting the report. Deferring panel confirmation and scheduling webview clicks separately allowed the flow to finish.
 
 Screen inspection prompted a sticky sidebar, a scroll reset on navigation and explicit separation of graph counters. Biome, TypeScript, production frontend build and both component tests passed after layout changes.
+
+## v2 baseline and order of work
+
+At f8c11a0 the [four CI jobs](https://github.com/evyrel/vulnex/actions/runs/50707677843) passed. Inspection confirmed stale snapshot reuse on repeat scans, omission of history rows above a character cutoff, discard of results after a storage error, file fingerprints shared across projects and silent exclusion of non-Rust inputs. Existing rules are six Rust syntax checks with a three-record catalog. No evidence of a complete semantic engine.
+
+First address reload, identity, coverage, cancellation and persistence. Then extend language adapters and bounded control-flow analysis. Verify with synthetic projects before any visual redesign or distribution work. The owner selected Apache-2.0. Publication remains subject to the history, assets, dependency and CI checks.

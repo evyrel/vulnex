@@ -38,6 +38,10 @@ type CargoSummary = {
 	}[];
 };
 type Report = {
+	totalFiles?: number;
+	saveError?: string;
+	reasons?: string[];
+	inventory?: Record<string, number>;
 	profile?: Profile;
 	cargo?: CargoSummary;
 	cargoFiles?: number;
@@ -68,6 +72,9 @@ export function Workspace({
 	const [error, setError] = useState("");
 	const [chooser, choose] = useState(false);
 	const [rows, setRows] = useState<Entry[]>([]);
+	const [before, cursor] = useState<number>();
+	const [more, setMore] = useState(false);
+	const [loading, load] = useState(false);
 	const [current, open] = useState<Report>();
 	const [profile, toggle] = useState<Profile>({
 		security: true,
@@ -92,7 +99,11 @@ export function Workspace({
 	const [confirm, ask] = useState(false);
 	useEffect(() => {
 		document.documentElement.scrollTop = 0;
-		if (page !== 1) setRows([]);
+		if (page !== 1) {
+			setRows([]);
+			cursor(undefined);
+			setMore(false);
+		}
 		open(undefined);
 		ask(false);
 		choose(false);
@@ -101,18 +112,25 @@ export function Workspace({
 	useEffect(() => {
 		if (page === 1 && !busy) {
 			let live = true;
-			invoke<Entry[]>("history", { clear: false })
+			load(true);
+			invoke<Entry[]>("history", { clear: false, before: before ?? null })
 				.then((data) => {
-					if (live) setRows(data);
+					if (live) {
+						setRows((old) => (before ? [...old, ...data] : data));
+						setMore(data.length === 5);
+					}
 				})
-				.catch(() => {
-					if (live) setError("storage");
+				.catch((e) => {
+					if (live) setError(String(e));
+				})
+				.finally(() => {
+					if (live) load(false);
 				});
 			return () => {
 				live = false;
 			};
 		}
-	}, [page, busy]);
+	}, [page, busy, before]);
 	async function job(action: string) {
 		setError("");
 		setBusy(action);
@@ -127,9 +145,13 @@ export function Workspace({
 				profile,
 				progress,
 			});
-			if (action === "pick" && data) {
+			if (action === "retry") {
+				setProject((prev) => (prev ? { ...prev, saveError: undefined } : prev));
+				return;
+			}
+			if (data && (action === "pick" || data.totalFiles !== undefined)) {
 				const cargo = data.cargoFiles ?? 0;
-				setSnapshot({ rust: data.files - cargo, cargo });
+				setSnapshot({ rust: (data.totalFiles ?? data.files) - cargo, cargo });
 			}
 			setProject(data ?? undefined);
 		} catch (e) {
@@ -148,18 +170,23 @@ export function Workspace({
 		"Ошибка локальной истории. Проверьте свободное место.",
 		"Local history unavailable. Check free disk space.",
 	);
+	const problems: Record<string, string> = {
+		storage,
+		corrupt: l("Повреждён отчёт истории", "Damaged history entry"),
+		oversized: l("Отчёт превышает 1 МиБ", "Report exceeds 1 MiB"),
+		scope: l(
+			"В выбранных категориях больше нет файлов",
+			"No files remain for the selected categories",
+		),
+		empty: l("Нет поддерживаемых файлов", "No supported files"),
+		unreadable: l("Не удалось прочитать файлы", "Could not read files"),
+	};
 	const failure =
-		error === "storage"
-			? storage
-			: error === "empty"
-				? l(
-						"В папке нет файлов Rust или Cargo",
-						"No Rust or Cargo files in folder",
-					)
-				: l(
-						"Не удалось выполнить операцию. Проверьте доступ к папке и размер файлов.",
-						"Operation failed. Check folder access and file sizes.",
-					);
+		problems[error] ??
+		l(
+			"Операция не удалась. Проверьте доступ к папке.",
+			"Operation failed. Check folder access.",
+		);
 	function summary(r: Report) {
 		return (
 			<div>
@@ -292,7 +319,7 @@ export function Workspace({
 				</>
 			) : page === 1 ? (
 				<>
-					{!busy && !error && rows.length === 0 && (
+					{!busy && !loading && !error && rows.length === 0 && (
 						<p>{l("Нет сохранённых отчётов", "No saved reports")}</p>
 					)}
 					{rows.map(([time, r, id]) => (
@@ -313,6 +340,15 @@ export function Workspace({
 							</button>
 						</article>
 					))}
+					{more && !error && rows.length < 20 && (
+						<button
+							type="button"
+							disabled={loading}
+							onClick={() => cursor(rows.at(-1)?.[2])}
+						>
+							{l("Ещё", "Load more")}
+						</button>
+					)}
 				</>
 			) : (
 				!busy && (
@@ -346,10 +382,28 @@ export function Workspace({
 									{" "} Cargo · {snapshot.cargo}
 								</p>
 								<div className="row">
-									<button type="button" onClick={() => choose(true)}>
+									<button
+										type="button"
+										disabled={!!project.saveError}
+										onClick={() => choose(true)}
+									>
 										{l("Заменить", "Replace")}
 									</button>
-									<button type="button" onClick={() => job("remove")}>
+									<button
+										type="button"
+										onClick={() => {
+											if (
+												!project.saveError ||
+												window.confirm(
+													l(
+														"Удалить несохранённый отчёт?",
+														"Discard unsaved report?",
+													),
+												)
+											)
+												void job("remove");
+										}}
+									>
 										{l("Убрать", "Remove")}
 									</button>
 								</div>
@@ -390,7 +444,7 @@ export function Workspace({
 						<button
 							type="button"
 							className="primary"
-							disabled={!project || !scope || chooser}
+							disabled={!project || !!project.saveError || !scope || chooser}
 							onClick={() => job("run")}
 						>
 							{l("Начать аудит", "Start audit")}
@@ -399,6 +453,20 @@ export function Workspace({
 						{project && project.status !== "ready" && (
 							<article>
 								{summary(project)}
+								{project.saveError && (
+									<>
+										<p role="alert">
+											{l(
+												"Отчёт только в памяти. При выходе он будет потерян.",
+												"Report only in memory. Closing will discard it.",
+											)}{" "}
+											{problems[project.saveError] ?? storage}
+										</p>
+										<button type="button" onClick={() => job("retry")}>
+											{l("Повторить сохранение", "Retry save")}
+										</button>
+									</>
+								)}
 								<button
 									type="button"
 									onClick={() => {

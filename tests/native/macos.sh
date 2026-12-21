@@ -29,6 +29,10 @@ src=main.read_text()
 assert src.count('.blocking_pick_folder()') == 1 and src.count('let s = Snapshot::load') == 1
 src=src.replace('.blocking_pick_folder()', '.set_directory(env!("VNX_FIXTURE")).blocking_pick_folder()')
 src=src.replace('let s = Snapshot::load','if path.canonicalize().ok()!=std::path::Path::new(env!("VNX_FIXTURE")).canonicalize().ok(){return Err("folder")} let s = Snapshot::load')
+main.write_text(src)
+main=Path("src-tauri/src/history.rs")
+src=main.read_text()
+assert src.count("app_local_data_dir()")==1
 src=src.replace('app.path().app_local_data_dir().map_err(|_| "storage")?', 'std::path::PathBuf::from(env!("VNX_SHOTS")).join("db")')
 assert "app_local_data_dir()" not in src
 src=src.replace("fn db(app:", "fn db(_app:")

@@ -37,17 +37,18 @@ static void runStep(void) {
     for (NSWindow *window in NSApp.windows) {
         if (window.visible && [window isKindOfClass:NSOpenPanel.class]) {
             NSOpenPanel *panel = (NSOpenPanel *)window;
-            if (step == 7) continue;
-            if (step != 6) fail("unexpected picker");
+            if (step != 6 && step != 7) fail("unexpected picker");
             NSString *fixture = NSProcessInfo.processInfo.environment[@"VNX_FIXTURE"];
             if (![panel.directoryURL.path.stringByResolvingSymlinksInPath isEqual:fixture.stringByResolvingSymlinksInPath]) {
                 panel.directoryURL=[NSURL fileURLWithPath:fixture isDirectory:YES];
                 later(^{ runStep(); });
                 return;
             }
+            static NSUInteger polls;
+            if (++polls % 5 != 0) {later(^{ runStep(); });return;}
             fprintf(stderr,"Confirming synthetic directory\n");
             [panel performSelector:@selector(ok:) withObject:nil afterDelay:0.1 inModes:@[NSDefaultRunLoopMode,NSModalPanelRunLoopMode]];
-            advance();
+            if (step == 6) advance(); else later(^{runStep();});
             return;
         }
         if (window.visible && !web) web=findWebView(window.contentView);
@@ -68,7 +69,13 @@ static void runStep(void) {
     NSString *expr=[NSString stringWithFormat:@"(()=>{const has=t=>document.body.innerText.includes(t);const click=(t,prefix=false)=>{const b=[...document.querySelectorAll('button:enabled')].find(b=>prefix?b.textContent.trim().startsWith(t):b.textContent.trim()===t);if(!b)return false;setTimeout(()=>b.click(),0);return true};return Boolean(%@)})()",actions[step]];
     [web evaluateJavaScript:expr completionHandler:^(id value,NSError *error){
         if(error) fail("WebKit evaluation");
-        if (![value boolValue]) {later(^{runStep();});return;}
+        if (![value boolValue]) {
+            static NSUInteger misses;
+            if (++misses % 15 == 0) {
+                [web evaluateJavaScript:@"JSON.stringify({alert:!!document.querySelector('[role=alert]'),busy:!!document.querySelector('progress'),home:!!document.querySelector('.home'),folder:!!document.querySelector('.home article'),ready:!!document.querySelector('.home .primary:enabled')})" completionHandler:^(id state,NSError *ignored){NSLog(@"Waiting at %lu %@",(unsigned long)step,state);}];
+            }
+            later(^{runStep();});return;
+        }
         if(step==5){
             later(^{
                 [web evaluateJavaScript:@"[...document.querySelectorAll('button')].find(b=>b.innerText.trim()==='Folder').click()" completionHandler:^(id response,NSError *failure){if(failure) fail("folder action");}];

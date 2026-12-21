@@ -25,9 +25,23 @@ pub struct Finding {
     pub measured: usize,
     pub limit: usize,
     pub fingerprint: String,
+    #[serde(default)]
+    pub occurrence_id: String,
 }
 #[derive(Default, Serialize, Deserialize, Debug)]
 pub struct Report {
+    #[serde(default)]
+    pub snapshot_id: String,
+    #[serde(default)]
+    pub started: u64,
+    #[serde(default)]
+    pub finished: u64,
+    #[serde(default)]
+    pub revision: String,
+    #[serde(default)]
+    pub inventory: std::collections::BTreeMap<String, usize>,
+    #[serde(default)]
+    pub reasons: std::collections::BTreeSet<String>,
     #[serde(default)]
     pub profile: Profile,
     #[serde(default)]
@@ -59,7 +73,14 @@ impl Default for Profile {
         }
     }
 }
+fn now() -> u64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_secs()
+}
 pub struct Snapshot {
+    root: Dir,
     manifests: Vec<(String, bool, String)>,
     report: Report,
     sources: Vec<(String, String)>,
@@ -82,9 +103,31 @@ impl Snapshot {
         }
         let dir =
             Dir::open_ambient_dir(root, cap_std::ambient_authority()).map_err(|_| "folder")?;
+        let root = root.canonicalize().map_err(|_| "folder")?;
+        let mut identity = blake3::Hasher::new();
+        identity.update(root.as_os_str().as_encoded_bytes());
+        #[cfg(unix)]
+        {
+            use cap_std::fs::MetadataExt;
+            let meta = dir.dir_metadata().map_err(|_| "folder")?;
+            identity
+                .update(&meta.dev().to_le_bytes())
+                .update(&meta.ino().to_le_bytes());
+        }
+        Self::read(dir, identity.finalize().to_hex()[..32].to_owned(), cancel)
+    }
+    pub fn refresh(&self, cancel: &AtomicBool) -> Result<Self, &'static str> {
+        Self::read(
+            self.root.try_clone().map_err(|_| "folder")?,
+            self.report.project.clone(),
+            cancel,
+        )
+    }
+    fn read(dir: Dir, project: String, cancel: &AtomicBool) -> Result<Self, &'static str> {
         let mut s = Self {
+            root: dir.try_clone().map_err(|_| "folder")?,
             report: Report {
-                project: id(root),
+                project,
                 status: "ready".into(),
                 ..Default::default()
             },
@@ -107,6 +150,19 @@ impl Snapshot {
         s.sources.sort_by(|a, b| a.0.cmp(&b.0));
         s.manifests.sort_by(|a, b| a.0.cmp(&b.0));
         s.report.files = s.sources.len() + s.manifests.len();
+        let mut digest = blake3::Hasher::new();
+        digest.update(s.report.project.as_bytes());
+        for (file, body) in &s.sources {
+            digest
+                .update(file.as_bytes())
+                .update(blake3::hash(body.as_bytes()).as_bytes());
+        }
+        for (file, _, body) in &s.manifests {
+            digest
+                .update(file.as_bytes())
+                .update(blake3::hash(body.as_bytes()).as_bytes());
+        }
+        s.report.snapshot_id = digest.finalize().to_hex().to_string();
         Ok(s)
     }
     fn collect(
@@ -121,7 +177,25 @@ impl Snapshot {
             self.report.skipped += 1;
             return;
         };
-        for entry in entries {
+        let remaining = 20000usize.saturating_sub(self.entries);
+        let mut ordered = Vec::new();
+        for item in entries.take(remaining + 1) {
+            if cancel.load(Ordering::Relaxed) || started.elapsed().as_secs() >= 30 {
+                self.report.limited = true;
+                return;
+            }
+            match item {
+                Ok(e) => ordered.push(e),
+                Err(_) => self.report.skipped += 1,
+            }
+        }
+        if ordered.len() > remaining {
+            self.report.limited = true;
+            self.report.reasons.insert("entries".into());
+            return;
+        }
+        ordered.sort_by_key(|e| e.file_name());
+        for e in ordered {
             if self.entries >= 20000
                 || started.elapsed().as_secs() >= 30
                 || cancel.load(Ordering::Relaxed)
@@ -130,10 +204,6 @@ impl Snapshot {
                 break;
             }
             self.entries += 1;
-            let Ok(e) = entry else {
-                self.report.skipped += 1;
-                continue;
-            };
             let name = e.file_name();
             let path = base.join(&name);
             let Ok(kind) = e.file_type() else {
@@ -173,9 +243,29 @@ impl Snapshot {
                     return;
                 }
                 let mut text = String::new();
-                let result = dir
-                    .open(&name)
-                    .and_then(|f| f.take(FILE + 1).read_to_string(&mut text));
+                let result = dir.open(&name).and_then(|mut file| {
+                    let before = file.metadata()?;
+                    if !before.is_file() || before.len() > FILE {
+                        return Err(std::io::ErrorKind::InvalidData.into());
+                    }
+                    #[cfg(unix)]
+                    {
+                        use cap_std::fs::MetadataExt;
+                        if before.nlink() != 1 || before.dev() != self.root.dir_metadata()?.dev() {
+                            return Err(std::io::ErrorKind::PermissionDenied.into());
+                        }
+                    }
+                    file.by_ref().take(FILE + 1).read_to_string(&mut text)?;
+                    let after = file.metadata()?;
+                    if before.len() != after.len()
+                        || before.modified()? != after.modified()?
+                        || after.len() != text.len() as u64
+                    {
+                        self.report.reasons.insert("changed".into());
+                        return Err(std::io::ErrorKind::Interrupted.into());
+                    }
+                    Ok(())
+                });
                 if result.is_err()
                     || text.contains('\0')
                     || text.len() as u64 > FILE
@@ -185,10 +275,12 @@ impl Snapshot {
                     continue;
                 }
                 self.bytes += text.len() as u64;
+                let handle = id(&Path::new(&self.report.project).join(&path));
                 if path.extension().is_some_and(|x| x == "rs") {
-                    self.sources.push((format!("{}.rs", id(&path)), text));
+                    *self.report.inventory.entry("Rust".into()).or_default() += 1;
+                    self.sources.push((format!("{handle}.rs"), text));
                 } else {
-                    self.manifests.push((id(&path), name == "Cargo.lock", text));
+                    self.manifests.push((handle, name == "Cargo.lock", text));
                 }
             }
         }
@@ -227,6 +319,11 @@ impl Snapshot {
             .set_language(&tree_sitter_rust::LANGUAGE.into())
             .map_err(|_| "parser")?;
         let mut r = Report {
+            started: now(),
+            revision: "2.0-a".into(),
+            snapshot_id: self.report.snapshot_id.clone(),
+            reasons: self.report.reasons.clone(),
+            inventory: self.report.inventory.clone(),
             project: self.report.project.clone(),
             profile,
             files: sources.len() + manifests.len(),
@@ -255,8 +352,7 @@ impl Snapshot {
         }
         for (index, (file, text)) in sources.iter().enumerate() {
             if cancel.load(Ordering::Relaxed) {
-                r.status = "cancelled".into();
-                return Ok(r);
+                break;
             }
             if start.elapsed().as_secs() >= 60 || r.findings.len() >= 500 {
                 r.limited = true;
@@ -282,6 +378,10 @@ impl Snapshot {
                 r.parsed += 1;
                 let mut cursor = tree.walk();
                 'walk: loop {
+                    if cancel.load(Ordering::Relaxed) || start.elapsed().as_secs() >= 60 {
+                        r.limited = true;
+                        break;
+                    }
                     let n = cursor.node();
                     let first = n.start_position().row + 1;
                     let last = n.end_position().row + 1;
@@ -320,6 +420,11 @@ impl Snapshot {
                         }
                         let fingerprint = hash.finalize().to_hex().to_string();
                         r.findings.push(Finding {
+                            occurrence_id: blake3::hash(
+                                format!("{fingerprint}:{}", n.start_byte()).as_bytes(),
+                            )
+                            .to_hex()[..32]
+                                .to_owned(),
                             rule: rule.into(),
                             file: file.clone(),
                             first,
@@ -343,15 +448,41 @@ impl Snapshot {
             }
             progress(manifests.len() + index + 1);
         }
+        if r.skipped > 0 {
+            r.reasons.insert("skipped".into());
+        }
+        if r.invalid > 0 {
+            r.reasons.insert("syntax".into());
+        }
+        if r.limited {
+            r.reasons.insert(
+                if self.report.limited {
+                    "index_limit"
+                } else if r.findings.len() >= 500 {
+                    "finding_limit"
+                } else if start.elapsed().as_secs() >= 60 {
+                    "deadline"
+                } else {
+                    "analysis_limit"
+                }
+                .into(),
+            );
+        }
+        if let Some(c) = &r.cargo {
+            if c.unresolved > 0 {
+                r.reasons.insert("unresolved".into());
+            }
+            if c.locks == 0 && (profile.dependencies || c.manifests > 0) {
+                r.reasons.insert("missing_lock".into());
+            }
+            if profile.dependencies && c.locks > 0 {
+                r.reasons.insert("catalog_subset".into());
+            }
+        }
+        r.finished = now();
         r.status = if cancel.load(Ordering::Relaxed) {
             "cancelled"
-        } else if r.invalid + r.skipped > 0
-            || r.limited
-            || profile.dependencies
-            || r.cargo
-                .as_ref()
-                .is_some_and(|c| c.unresolved > 0 || (c.manifests > 0 && c.locks == 0))
-        {
+        } else if !r.reasons.is_empty() {
             "partial"
         } else {
             "completed"
@@ -390,6 +521,46 @@ mod tests {
         assert_eq!(
             r.findings[0].fingerprint,
             audit(d.path()).findings[0].fingerprint
+        );
+    }
+
+    #[test]
+    fn fresh_content_and_distinct_identities() {
+        let a = tempfile::tempdir().unwrap();
+        let b = tempfile::tempdir().unwrap();
+        let cancel = AtomicBool::new(false);
+        let path = a.path().join("lib.rs");
+        fs::write(&path, CLEAN).unwrap();
+        let old = Snapshot::load(a.path(), &cancel).unwrap();
+        fs::write(&path, SAMPLE.repeat(2)).unwrap();
+        fs::write(b.path().join("lib.rs"), SAMPLE).unwrap();
+        let new = old.refresh(&cancel).unwrap();
+        let result = new.run(10, &cancel, |_| {}).unwrap();
+        assert_eq!(old.summary().project, result.project);
+        assert_ne!(old.summary().snapshot_id, result.snapshot_id);
+        assert_ne!(audit(b.path()).findings[0].file, result.findings[0].file);
+        assert_eq!(
+            result.findings[0].fingerprint,
+            result.findings[2].fingerprint
+        );
+        assert_ne!(
+            result.findings[0].occurrence_id,
+            result.findings[2].occurrence_id
+        );
+        fs::remove_file(path).unwrap();
+        assert_eq!(new.refresh(&cancel).err(), Some("empty"));
+    }
+    #[cfg(unix)]
+    #[test]
+    fn rejects_shared_inodes() {
+        let a = tempfile::tempdir().unwrap();
+        let b = tempfile::tempdir().unwrap();
+        let path = a.path().join("lib.rs");
+        fs::write(&path, SAMPLE).unwrap();
+        fs::hard_link(path, b.path().join("shared.rs")).unwrap();
+        assert_eq!(
+            Snapshot::load(b.path(), &AtomicBool::new(false)).err(),
+            Some("unreadable")
         );
     }
     #[test]
