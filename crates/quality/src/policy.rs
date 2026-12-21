@@ -42,3 +42,49 @@ pub fn review(n: Node<'_>, bytes: &[u8], profile: Profile) -> Option<(&'static s
         _ => None,
     }
 }
+
+use serde::{Deserialize, Serialize};
+
+#[derive(Serialize, Deserialize, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[serde(rename_all = "snake_case")]
+pub enum Category {
+    Quality,
+    Security,
+    Architecture,
+}
+#[derive(Serialize, Deserialize, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[serde(rename_all = "snake_case")]
+pub enum Severity {
+    Info,
+    Low,
+}
+#[derive(Serialize, Deserialize, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[serde(rename_all = "snake_case")]
+pub enum Basis {
+    SyntaxCount,
+    ManualReview,
+    LocalFlow,
+}
+#[derive(Serialize, Deserialize, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub struct Evidence {
+    pub category: Category,
+    pub severity: Severity,
+    pub basis: Basis,
+}
+pub(crate) fn evidence(rule: &str) -> Evidence {
+    use Basis::*;
+    use Category::*;
+    use Severity::*;
+    let (category, severity, basis) = match rule {
+        "RS-DEBUG-OUTPUT@1" | "RS-UNSAFE-REVIEW@1" => (Security, Info, ManualReview),
+        "RS-PARSE-DISCARD@1" => (Quality, Info, ManualReview),
+        "FLOW-AFTER-RETURN@1" => (Quality, Low, LocalFlow),
+        "RS-MODULE-WIDTH@1" => (Architecture, Low, SyntaxCount),
+        _ => (Quality, Low, SyntaxCount),
+    };
+    Evidence {
+        category,
+        severity,
+        basis,
+    }
+}

@@ -67,9 +67,10 @@ fn catalog_boundaries_and_provenance() {
     ] {
         let mut report = CargoReport::default();
         let lock = format!("version=3\n[[package]]\nname='{name}'\nversion='{v}'");
-        report.ingest(true, &lock, true, true);
+        report.ingest("synthetic", true, &lock, true, true);
         assert!(report.matches.is_empty());
         report.ingest(
+            "synthetic",
             true,
             &format!("{lock}\nsource='registry+https://github.com/rust-lang/crates.io-index'"),
             true,
@@ -84,6 +85,7 @@ fn catalog_boundaries_and_provenance() {
 fn graph_resolves_only_unique_references() {
     let mut report = CargoReport::default();
     report.ingest(
+        "synthetic",
         true,
         r#"version=4
 [[package]]
@@ -116,20 +118,22 @@ dependencies=["a"]
 fn malformed_and_target_specific_metadata() {
     let mut report = CargoReport::default();
     report.ingest(
+        "synthetic",
         false,
         "[workspace.dependencies]\na='1'\n[target.unix.dev-dependencies]\nb={path='MASK_TEST'}",
         true,
         true,
     );
     assert_eq!(report.declarations, 2);
-    report.ingest(false, "[dependencies", true, true);
+    report.ingest("synthetic", false, "[dependencies", true, true);
     report.ingest(
+        "synthetic",
         false,
         "[package]\nname='test'\n[dependencies]\nx=12",
         true,
         true,
     );
-    report.ingest(true, "version=99\npackage=[]", true, true);
+    report.ingest("synthetic", true, "version=99\npackage=[]", true, true);
     assert_eq!(report.invalid, 3);
     assert!(!serde_json::to_string(&report).unwrap().contains("MASK"));
 }
@@ -160,4 +164,30 @@ fn actual_snapshot_and_history_compatibility() {
     old.as_object_mut().unwrap().remove("cargo");
     let restored: Report = serde_json::from_value(old).unwrap();
     assert!(restored.profile.quality && !restored.profile.dependencies);
+}
+
+#[test]
+fn separate_lock_occurrences() {
+    let d = tempfile::tempdir().unwrap();
+    for folder in ["a", "b"] {
+        let path = d.path().join(folder);
+        fs::create_dir(&path).unwrap();
+        fs::write(
+            path.join("Cargo.lock"),
+            include_str!("../../../tests/fixtures/workspace/Cargo.lock"),
+        )
+        .unwrap();
+    }
+    let cancel = AtomicBool::new(false);
+    let report = Snapshot::load(d.path(), &cancel)
+        .unwrap()
+        .review(80, ALL, &cancel, |_| {})
+        .unwrap();
+    let c = serde_json::to_value(report.cargo).unwrap();
+    assert_eq!(c["catalog"]["count"], 3);
+    assert_ne!(
+        c["matches"][0]["occurrence_id"],
+        c["matches"][1]["occurrence_id"]
+    );
+    assert_ne!(c["matches"][0]["lock_id"], c["matches"][1]["lock_id"]);
 }

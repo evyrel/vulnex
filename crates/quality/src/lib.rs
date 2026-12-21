@@ -1,7 +1,10 @@
 mod cargo;
+mod flow;
+mod language;
 mod policy;
 use cap_std::fs::Dir;
 pub use cargo::CargoReport;
+use language::Language;
 use serde::{Deserialize, Serialize};
 use std::{
     io::Read,
@@ -17,6 +20,8 @@ const TOTAL: u64 = 16 * 1024 * 1024;
 #[derive(Serialize, Deserialize, Debug, PartialEq, Eq)]
 pub struct Finding {
     pub rule: String,
+    #[serde(default)]
+    pub evidence: Option<policy::Evidence>,
     pub file: String,
     pub first: usize,
     pub last: usize,
@@ -38,6 +43,10 @@ pub struct Report {
     pub finished: u64,
     #[serde(default)]
     pub revision: String,
+    #[serde(default)]
+    pub ignored_files: usize,
+    #[serde(default)]
+    pub parsed_languages: std::collections::BTreeMap<String, usize>,
     #[serde(default)]
     pub inventory: std::collections::BTreeMap<String, usize>,
     #[serde(default)]
@@ -83,7 +92,7 @@ pub struct Snapshot {
     root: Dir,
     manifests: Vec<(String, bool, String)>,
     report: Report,
-    sources: Vec<(String, String)>,
+    sources: Vec<(String, Language, String)>,
     bytes: u64,
     entries: usize,
 }
@@ -152,7 +161,7 @@ impl Snapshot {
         s.report.files = s.sources.len() + s.manifests.len();
         let mut digest = blake3::Hasher::new();
         digest.update(s.report.project.as_bytes());
-        for (file, body) in &s.sources {
+        for (file, _, body) in &s.sources {
             digest
                 .update(file.as_bytes())
                 .update(blake3::hash(body.as_bytes()).as_bytes());
@@ -235,7 +244,7 @@ impl Snapshot {
                 }
             } else if !kind.is_file() {
                 self.report.skipped += 1
-            } else if path.extension().is_some_and(|x| x == "rs")
+            } else if Language::detect(&path).is_some()
                 || matches!(name.to_str(), Some("Cargo.toml" | "Cargo.lock"))
             {
                 if self.sources.len() + self.manifests.len() >= 2048 || self.bytes >= TOTAL {
@@ -276,12 +285,23 @@ impl Snapshot {
                 }
                 self.bytes += text.len() as u64;
                 let handle = id(&Path::new(&self.report.project).join(&path));
-                if path.extension().is_some_and(|x| x == "rs") {
-                    *self.report.inventory.entry("Rust".into()).or_default() += 1;
-                    self.sources.push((format!("{handle}.rs"), text));
+                if let Some(language) = Language::detect(&path) {
+                    *self
+                        .report
+                        .inventory
+                        .entry(language.name().into())
+                        .or_default() += 1;
+                    let suffix = path
+                        .extension()
+                        .and_then(|x| x.to_str())
+                        .unwrap_or_default();
+                    self.sources
+                        .push((format!("{handle}.{suffix}"), language, text));
                 } else {
                     self.manifests.push((handle, name == "Cargo.lock", text));
                 }
+            } else {
+                self.report.ignored_files += 1;
             }
         }
     }
@@ -303,9 +323,13 @@ impl Snapshot {
         if !(10..=500).contains(&threshold) {
             return Err("limit");
         }
-        let rust = profile.quality || profile.architecture || profile.security;
+        let source_profile = profile.quality || profile.architecture || profile.security;
         let cargo = profile.architecture || profile.dependencies;
-        let sources = if rust { self.sources.as_slice() } else { &[] };
+        let sources = if source_profile {
+            self.sources.as_slice()
+        } else {
+            &[]
+        };
         let manifests = if cargo {
             self.manifests.as_slice()
         } else {
@@ -315,12 +339,11 @@ impl Snapshot {
             return Err("scope");
         }
         let mut parser = Parser::new();
-        parser
-            .set_language(&tree_sitter_rust::LANGUAGE.into())
-            .map_err(|_| "parser")?;
+        let mut active = None;
         let mut r = Report {
             started: now(),
-            revision: "2.0-a".into(),
+            revision: "2.0-b1".into(),
+            ignored_files: self.report.ignored_files,
             snapshot_id: self.report.snapshot_id.clone(),
             reasons: self.report.reasons.clone(),
             inventory: self.report.inventory.clone(),
@@ -335,14 +358,20 @@ impl Snapshot {
         let start = Instant::now();
         if cargo {
             let mut c = CargoReport::default();
-            for (i, (_, lock, text)) in manifests.iter().enumerate() {
+            for (i, (file, lock, text)) in manifests.iter().enumerate() {
                 if cancel.load(Ordering::Relaxed) || start.elapsed().as_secs() >= 60 {
                     r.limited = true;
                     break;
                 }
                 let before = c.invalid;
                 let total = c.manifests + c.locks;
-                c.ingest(*lock, text, profile.architecture, profile.dependencies);
+                c.ingest(
+                    file,
+                    *lock,
+                    text,
+                    profile.architecture,
+                    profile.dependencies,
+                );
                 r.parsed += c.manifests + c.locks - total;
                 r.invalid += c.invalid - before;
                 progress(i + 1);
@@ -350,13 +379,22 @@ impl Snapshot {
             r.limited |= c.truncated;
             r.cargo = Some(c);
         }
-        for (index, (file, text)) in sources.iter().enumerate() {
+        for (index, (file, language, text)) in sources.iter().enumerate() {
             if cancel.load(Ordering::Relaxed) {
                 break;
             }
             if start.elapsed().as_secs() >= 60 || r.findings.len() >= 500 {
                 r.limited = true;
                 break;
+            }
+            if active != Some(*language) {
+                parser
+                    .set_language(&language.grammar())
+                    .map_err(|_| "parser")?;
+                active = Some(*language);
+            }
+            if *language != Language::Rust && (profile.security || profile.architecture) {
+                r.reasons.insert("unsupported_profile".into());
             }
             let mut stop = |_: &tree_sitter::ParseState| {
                 cancel.load(Ordering::Relaxed) || start.elapsed().as_secs() >= 60
@@ -376,6 +414,9 @@ impl Snapshot {
                 r.invalid += 1
             } else {
                 r.parsed += 1;
+                *r.parsed_languages
+                    .entry(language.name().into())
+                    .or_default() += 1;
                 let mut cursor = tree.walk();
                 'walk: loop {
                     if cancel.load(Ordering::Relaxed) || start.elapsed().as_secs() >= 60 {
@@ -386,9 +427,24 @@ impl Snapshot {
                     let first = n.start_position().row + 1;
                     let last = n.end_position().row + 1;
                     let rule = match n.kind() {
-                        "function_item" if profile.quality && last - first + 1 > threshold => {
-                            Some(("RS-LENGTH@1", last - first + 1, threshold))
+                        kind if profile.quality
+                            && language.function(kind)
+                            && last - first + 1 > threshold =>
+                        {
+                            Some((
+                                if *language == Language::Rust {
+                                    "RS-LENGTH@1"
+                                } else {
+                                    "FN-LENGTH@1"
+                                },
+                                last - first + 1,
+                                threshold,
+                            ))
                         }
+                        _ if profile.quality && flow::after_exit(n, *language) => {
+                            Some(("FLOW-AFTER-RETURN@1", 1, 0))
+                        }
+                        _ if *language != Language::Rust => None,
                         "parameters"
                             if profile.quality
                                 && n.parent().is_some_and(|p| p.kind() == "function_item")
@@ -426,6 +482,7 @@ impl Snapshot {
                             .to_hex()[..32]
                                 .to_owned(),
                             rule: rule.into(),
+                            evidence: Some(policy::evidence(rule)),
                             file: file.clone(),
                             first,
                             last,
@@ -476,7 +533,18 @@ impl Snapshot {
                 r.reasons.insert("missing_lock".into());
             }
             if profile.dependencies && c.locks > 0 {
-                r.reasons.insert("catalog_subset".into());
+                match &c.catalog {
+                    None => {
+                        r.reasons.insert("catalog_error".into());
+                    }
+                    Some(db) if !db.complete => {
+                        r.reasons.insert("catalog_subset".into());
+                    }
+                    _ => {}
+                }
+                if c.unsupported > 0 {
+                    r.reasons.insert("unsupported_packages".into());
+                }
             }
         }
         r.finished = now();
@@ -568,7 +636,7 @@ mod tests {
         let d = tempfile::tempdir().unwrap();
         let root = d.path();
         let c = AtomicBool::new(false);
-        fs::write(root.join("other.go"), "").unwrap();
+        fs::write(root.join("other.txt"), "").unwrap();
         assert!(Snapshot::load(root, &c).is_err());
         fs::create_dir(root.join("vendor")).unwrap();
         fs::write(root.join("vendor/lib.rs"), SAMPLE).unwrap();

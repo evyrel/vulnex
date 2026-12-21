@@ -7,6 +7,8 @@ const MAX_PACKAGES: usize = 2048;
 const MAX_EDGES: usize = 8192;
 #[derive(Debug, Default, Serialize, Deserialize)]
 pub struct CargoReport {
+    #[serde(default)]
+    pub catalog: Option<CatalogInfo>,
     pub manifests: usize,
     pub declarations: usize,
     pub locks: usize,
@@ -21,15 +23,51 @@ pub struct CargoReport {
     pub matches: Vec<Notice>,
     pub truncated: bool,
 }
+#[derive(Serialize, Deserialize, Debug)]
+pub struct CatalogInfo {
+    pub as_of: String,
+    pub complete: bool,
+    pub count: usize,
+}
+#[derive(Deserialize)]
+struct Catalog {
+    as_of: String,
+    complete: bool,
+    records: Vec<Advisory>,
+}
+fn catalog() -> Option<&'static Catalog> {
+    static DB: std::sync::OnceLock<Option<Catalog>> = std::sync::OnceLock::new();
+    DB.get_or_init(|| {
+        let data: Catalog = serde_json::from_str(include_str!("../data/rustsec.json")).ok()?;
+        let mut ids = BTreeSet::new();
+        if data.records.is_empty()
+            || data.records.iter().any(|a| {
+                a.ranges.is_empty()
+                    || !ids.insert(&a.id)
+                    || a.ranges
+                        .iter()
+                        .any(|(lo, hi)| lo.cmp_precedence(hi).is_ge())
+            })
+        {
+            return None;
+        }
+        Some(data)
+    })
+    .as_ref()
+}
 #[derive(Deserialize)]
 struct Advisory {
     id: String,
     package: String,
     modified: String,
-    ranges: Vec<(String, String)>,
+    ranges: Vec<(Version, Version)>,
 }
 #[derive(Serialize, Deserialize, Debug, PartialEq, Eq)]
 pub struct Notice {
+    #[serde(default)]
+    occurrence_id: String,
+    #[serde(default)]
+    lock_id: String,
     id: String,
     package: String,
     modified: String,
@@ -122,7 +160,14 @@ fn cycle_count(graph: &[BTreeSet<usize>]) -> usize {
     cycles
 }
 impl CargoReport {
-    pub fn ingest(&mut self, lock: bool, text: &str, architecture: bool, dependencies: bool) {
+    pub fn ingest(
+        &mut self,
+        file: &str,
+        lock: bool,
+        text: &str,
+        architecture: bool,
+        dependencies: bool,
+    ) {
         if !lock {
             if let Some(count) = manifest(text) {
                 self.manifests += 1;
@@ -190,26 +235,33 @@ impl CargoReport {
             self.cycles += cycle_count(&graph);
         }
         if dependencies {
-            let db: Vec<Advisory> = serde_json::from_str(include_str!("../data/rustsec.json"))
-                .expect("bundled catalog");
+            let Some(db) = catalog() else {
+                self.unsupported += lock.package.len();
+                return;
+            };
+            self.catalog = Some(CatalogInfo {
+                count: db.records.len(),
+                as_of: db.as_of.clone(),
+                complete: db.complete,
+            });
             for p in &lock.package {
                 if p.source.as_deref() != Some(REGISTRY) {
                     self.unsupported += 1;
                     continue;
                 }
-                let version = Version::parse(&p.version).expect("validated version");
+                let Ok(version) = Version::parse(&p.version) else {
+                    self.unsupported += 1;
+                    continue;
+                };
                 if !version.pre.is_empty() || !version.build.is_empty() {
                     self.unsupported += 1;
                     continue;
                 }
                 let mut known = false;
-                for a in db.iter().filter(|a| a.package == p.name) {
+                for a in db.records.iter().filter(|a| a.package == p.name) {
                     known = true;
                     for (lo, hi) in &a.ranges {
-                        let lower = Version::parse(lo).expect("catalog lower");
-                        let upper = Version::parse(hi).expect("catalog upper");
-                        if version.cmp_precedence(&lower).is_ge()
-                            && version.cmp_precedence(&upper).is_lt()
+                        if version.cmp_precedence(lo).is_ge() && version.cmp_precedence(hi).is_lt()
                         {
                             if self.matches.len() >= 64 {
                                 self.truncated = true;
@@ -220,7 +272,13 @@ impl CargoReport {
                                 package: a.package.clone(),
                                 modified: a.modified.clone(),
                                 version: version.to_string(),
-                                fixed: hi.clone(),
+                                fixed: hi.to_string(),
+                                lock_id: file.to_owned(),
+                                occurrence_id: blake3::hash(
+                                    format!("{file}:{}:{version}", a.id).as_bytes(),
+                                )
+                                .to_hex()[..32]
+                                    .to_owned(),
                             });
                             break;
                         }
