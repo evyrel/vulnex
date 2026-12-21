@@ -17,3 +17,7 @@ Bilingual onboarding, system/light/dark themes, local folder snapshots, backgrou
 Exercise native picker, cancellation, report selection, persistence across restarts and resize with a synthetic project on each OS. Verify platform icons, screen reader behavior and packaging. Review concurrent filesystem changes and Windows reparse points before accepting hostile inputs. The application is experimental.
 
 No ZIP, GitHub input, drag and drop, watcher, history comparison, source viewer, other languages or other audit categories. No screenshots, installers, signed builds or releases. License and public visibility remain pending owner decisions.
+
+## UI test environment
+
+Moved jsdom initialization out of the worker handshake and added component cleanup. Two consecutive local runs have passed on the project volume. The test covers the renderer with mocked IPC. A separate native smoke check is required for the system picker and SQLite.
