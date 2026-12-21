@@ -35,3 +35,9 @@ First address reload, identity, coverage, cancellation and persistence. Then ext
 The [snapshot and persistence checks](https://github.com/evyrel/vulnex/actions/runs/50833532727) passed across the four CI runners. The next iteration adds C, C++ and Go parsing, local return analysis, per-lock matches, per-report analytics and nine masked WebKit captures. On Intel macOS, 17 Rust tests and three renderer tests passed. The separate debug benchmark processed 200 files with 20,000 single-line functions in 2.656 seconds in one run. This includes snapshot creation and parsing. It excludes SQLite and the window. Different machine load and rule sets preclude a direct speed comparison.
 
 Remaining work includes symbol resolution, richer flow analysis, per-file coverage, compatible history comparison, external data updates, redesigned navigation and tested installers. No stable release is available.
+
+## binding flow and desktop packaging
+
+Added a Rust binding analysis for scalar initializers and a separate branch-join regression test. The renderer suite now has five tests including history pagination and analytics isolation. The Intel macOS native run at the preceding UI milestone completed 34 steps with the real system picker, an isolated SQLite store and masked screenshots. A read-only check after deletion returned zero rows. The picker required repeated confirmations. The previous 24-step results above are historical.
+
+See [candidate packaging](distribution.md) for the manual workflow. An automated build alone does not verify installation or authorize a stable release.

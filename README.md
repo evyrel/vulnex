@@ -1,17 +1,37 @@
-![VULNEX](assets/wordmark.svg)
+<img src="assets/wordmark.svg" alt="VULNEX" width="240">
 
-VULNEX is an offline desktop review tool by EVYREL Engineering. This private development build reads Rust source, Cargo manifests and lockfiles in a selected folder.
+VULNEX is a desktop application from EVYREL Engineering for local source review and Cargo dependency analysis.
 
-## What runs
+**english** · [русский](README.ru.md)
 
-- Six [Rust syntax checks](docs/rule-coverage.md) cover function size, arity, discarded parse results, module breadth, explicit unsafe blocks and debug output. Security observations require human review.
-- A Cargo graph reports packages, unique edges, maximum outgoing degree, cyclic groups and ambiguous or missing references.
-- The [offline catalog](docs/advisories.md) contains three published RustSec records for idna, regex and time. Dependency reviews always show partial coverage.
-- English and Russian UI, system/light/dark themes, cancellation, search, sorting and local SQLite history.
+![review of a synthetic Rust workspace with identifiers masked](docs/screenshots/report.png)
 
-## Try it
+## overview
 
-Install [Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisites/), stable Rust with Clippy and rustfmt, and Node 24. From the repository root run
+Choose a folder, select review categories and inspect a report without building the selected project. The report distinguishes syntax observations, local control flow, measurements and published dependency advisories. [More screenshots](docs/screenshots)
+
+## features
+
+- Select quality, security, architecture and dependency checks independently.
+- Inspect line ranges, sort and search findings, and review Cargo graph counts.
+- Reopen the latest 20 local reports and inspect analytics by project and audit.
+- Switch between English and Russian and follow the system, light or dark theme.
+
+## supported languages
+
+| input | coverage |
+| --- | --- |
+| Rust | function length, parameter count, module breadth, discarded parse results, manual unsafe and debug reviews, overwritten initial values and local flow |
+| C, C++, Go | syntax parsing, function length and local return paths |
+| Cargo | manifest declarations, lockfile graphs and limited advisory matching |
+
+## installation
+
+Build from source for now. No tested installer is published. The [CI matrix](.github/workflows/check.yml) targets Windows x64, Linux x64 and macOS on Intel and Apple Silicon. The native interaction test runs on Intel macOS.
+
+## build from source
+
+Install [Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisites/), stable Rust and Node.js 24. From the repository root run
 
 ```sh
 npm ci --ignore-scripts
@@ -19,26 +39,38 @@ npm run build
 cargo run --locked -p vulnex
 ```
 
-Choose a theme and language. On Home choose **Add your project here → Folder** and select `tests/fixtures/workspace`. Keep all categories enabled. Choose **Start audit → Open report**. The synthetic example should show two Rust observations, one resolved dependency edge and one advisory match. Open a finding or advisory for its details. Use History to reopen a report.
+## usage
 
-The snapshot stays in memory. Use Replace to read a changed folder again. History retains the latest 20 reports. Clear them in Settings.
+Choose **Home → Add your project here → Folder** and select `tests/fixtures/workspace`. Keep all categories enabled and choose **Start audit → Open report**. Expect two Rust observations, one dependency edge and one RustSec match. Each start rereads the directory. Use **History** to reopen a report and **Settings** to clear saved reports.
 
-## Scope
+## architecture
 
-The application does not compile, execute, modify or upload selected code. It masks paths and omits source snippets. Catalog matches include public package and version metadata. No secret values are collected. No ZIP or GitHub input, file watcher, history comparison, online advisory updates or non-Rust grammars are available. A quiet report cannot establish security.
+React communicates with a Tauri worker. Rust owns directory access, immutable audit snapshots, analysis and SQLite storage. A failed write leaves the report in memory for retry until removal or exit. [Execution model](docs/architecture.md)
 
-See [privacy](docs/privacy.md), [architecture](docs/architecture.md) and [verification status](docs/development-status.md). No installers are published.
+## analysis engine
 
-## Checks
+Tree-sitter provides syntax trees. The Rust engine applies local rules, joins supported branches and computes strongly connected components per lockfile. A [three-record catalog](docs/advisories.md) covers selected versions of idna, regex and time. Consult the [coverage table](docs/rule-coverage.md) for evidence and exclusions.
 
-```sh
-npm run lint
-npm test
-npm run build
-cargo fmt --check
-cargo clippy --workspace --all-targets --locked -- -D warnings
-cargo test --workspace --locked
-cargo build --workspace --locked
-```
+## privacy
 
-See [development notes](docs/development.md), [contributions](CONTRIBUTING.md) and [security reporting](SECURITY.md). [Apache-2.0](LICENSE) for original code. See [licensing](docs/licensing.md). [Frontend notices](THIRD-PARTY-NOTICES.txt) cover bundled third-party UI code.
+Review runs locally. The app does not execute, modify or upload selected code. History contains pseudonymous IDs, metrics, locations and matched public package metadata. Local storage is unencrypted. [Data handling](docs/privacy.md)
+
+## testing
+
+Run `npm run lint`, `npm test`, `npm run build`, `cargo fmt --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings` and `cargo test --workspace --locked`. The 34-step macOS test exercised the picker, a real audit, analytics, resizing, themes and history deletion. [Test results](docs/development-status.md) · [Native test instructions](docs/development.md)
+
+## limitations
+
+A clean report cannot establish safety. There is no complete type, macro or interprocedural analysis. Files with syntax errors are excluded from rules. Resource limits and catalog gaps can yield partial results. Use a stationary local directory.
+
+## roadmap
+
+Extend symbol resolution and data flow, compare compatible audits, validate offline catalog updates and verify platform installers.
+
+## contributing
+
+Read the [contribution guide](CONTRIBUTING.md) and [security policy](SECURITY.md). Use synthetic projects for tests.
+
+## license
+
+Original code © 2026 evyrel, [Apache-2.0](LICENSE). See [NOTICE](NOTICE), [third-party terms](THIRD-PARTY-NOTICES.txt) and the [license review](docs/licensing.md). Forks may not claim official EVYREL Engineering endorsement.
