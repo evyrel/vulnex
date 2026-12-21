@@ -41,4 +41,4 @@ cargo test --workspace --locked
 cargo build --workspace --locked
 ```
 
-See [development notes](docs/development.md), [contributions](CONTRIBUTING.md) and [security reporting](SECURITY.md). Project license pending owner approval. [Frontend notices](THIRD-PARTY-NOTICES.txt) cover bundled third-party UI code.
+See [development notes](docs/development.md), [contributions](CONTRIBUTING.md) and [security reporting](SECURITY.md). [Apache-2.0](LICENSE) for original code. See [licensing](docs/licensing.md). [Frontend notices](THIRD-PARTY-NOTICES.txt) cover bundled third-party UI code.

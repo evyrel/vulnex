@@ -1,0 +1,585 @@
+registry	name	version	declared license	source archive
+cargo	adler2	2.0.1	0BSD OR MIT OR Apache-2.0	https://crates.io/api/v1/crates/adler2/2.0.1/download
+cargo	aho-corasick	1.1.5	Unlicense OR MIT	https://crates.io/api/v1/crates/aho-corasick/1.1.5/download
+cargo	alloc-no-stdlib	3.0.0	BSD-3-Clause	https://crates.io/api/v1/crates/alloc-no-stdlib/3.0.0/download
+cargo	alloc-stdlib	0.3.0	BSD-3-Clause	https://crates.io/api/v1/crates/alloc-stdlib/0.3.0/download
+cargo	ambient-authority	0.0.2	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/ambient-authority/0.0.2/download
+cargo	anyhow	1.0.105	MIT OR Apache-2.0	https://crates.io/api/v1/crates/anyhow/1.0.105/download
+cargo	arrayvec	0.7.9	MIT OR Apache-2.0	https://crates.io/api/v1/crates/arrayvec/0.7.9/download
+cargo	async-channel	2.5.0	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/async-channel/2.5.0/download
+cargo	atk	0.19.0	MIT	https://crates.io/api/v1/crates/atk/0.19.0/download
+cargo	atk-sys	0.19.0	MIT	https://crates.io/api/v1/crates/atk-sys/0.19.0/download
+cargo	atomic-waker	1.1.2	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/atomic-waker/1.1.2/download
+cargo	autocfg	1.5.2	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/autocfg/1.5.2/download
+cargo	base64	0.21.7	MIT OR Apache-2.0	https://crates.io/api/v1/crates/base64/0.21.7/download
+cargo	base64	0.23.1	MIT OR Apache-2.0	https://crates.io/api/v1/crates/base64/0.23.1/download
+cargo	bit-set	0.11.1	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/bit-set/0.11.1/download
+cargo	bit-vec	0.10.2	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/bit-vec/0.10.2/download
+cargo	bitflags	2.13.2	MIT OR Apache-2.0	https://crates.io/api/v1/crates/bitflags/2.13.2/download
+cargo	blake3	1.8.9	CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception	https://crates.io/api/v1/crates/blake3/1.8.9/download
+cargo	block-buffer	0.12.3	MIT OR Apache-2.0	https://crates.io/api/v1/crates/block-buffer/0.12.3/download
+cargo	block2	0.6.2	MIT	https://crates.io/api/v1/crates/block2/0.6.2/download
+cargo	brotli	9.1.6	BSD-3-Clause AND MIT	https://crates.io/api/v1/crates/brotli/9.1.6/download
+cargo	brotli-decompressor	6.4.2	BSD-3-Clause/MIT	https://crates.io/api/v1/crates/brotli-decompressor/6.4.2/download
+cargo	bumpalo	3.20.4	MIT OR Apache-2.0	https://crates.io/api/v1/crates/bumpalo/3.20.4/download
+cargo	byteorder	1.5.1	Unlicense OR MIT	https://crates.io/api/v1/crates/byteorder/1.5.1/download
+cargo	bytes	1.12.2	MIT	https://crates.io/api/v1/crates/bytes/1.12.2/download
+cargo	cairo-rs	0.22.11	MIT	https://crates.io/api/v1/crates/cairo-rs/0.22.11/download
+cargo	cairo-sys-rs	0.22.9	MIT	https://crates.io/api/v1/crates/cairo-sys-rs/0.22.9/download
+cargo	camino	1.2.6	MIT OR Apache-2.0	https://crates.io/api/v1/crates/camino/1.2.6/download
+cargo	cap-primitives	3.4.6	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/cap-primitives/3.4.6/download
+cargo	cap-std	3.4.6	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/cap-std/3.4.6/download
+cargo	cargo-platform	0.3.3	MIT OR Apache-2.0	https://crates.io/api/v1/crates/cargo-platform/0.3.3/download
+cargo	cargo_metadata	0.23.1	MIT	https://crates.io/api/v1/crates/cargo_metadata/0.23.1/download
+cargo	cargo_toml	1.0.1	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/cargo_toml/1.0.1/download
+cargo	cc	1.15.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/cc/1.15.0/download
+cargo	cesu8	1.1.0	Apache-2.0/MIT	https://crates.io/api/v1/crates/cesu8/1.1.0/download
+cargo	cfb	0.14.0	MIT	https://crates.io/api/v1/crates/cfb/0.14.0/download
+cargo	cfg-expr	0.20.11	MIT OR Apache-2.0	https://crates.io/api/v1/crates/cfg-expr/0.20.11/download
+cargo	cfg-if	1.0.5	MIT OR Apache-2.0	https://crates.io/api/v1/crates/cfg-if/1.0.5/download
+cargo	combine	4.6.10	MIT	https://crates.io/api/v1/crates/combine/4.6.10/download
+cargo	concurrent-queue	2.5.0	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/concurrent-queue/2.5.0/download
+cargo	const-oid	0.10.3	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/const-oid/0.10.3/download
+cargo	constant_time_eq	0.6.2	CC0-1.0 OR MIT-0 OR Apache-2.0	https://crates.io/api/v1/crates/constant_time_eq/0.6.2/download
+cargo	cookie	0.18.4	MIT OR Apache-2.0	https://crates.io/api/v1/crates/cookie/0.18.4/download
+cargo	core-foundation	0.10.1	MIT OR Apache-2.0	https://crates.io/api/v1/crates/core-foundation/0.10.1/download
+cargo	core-foundation-sys	0.8.7	MIT OR Apache-2.0	https://crates.io/api/v1/crates/core-foundation-sys/0.8.7/download
+cargo	core-graphics	0.25.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/core-graphics/0.25.0/download
+cargo	core-graphics-types	0.2.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/core-graphics-types/0.2.0/download
+cargo	cpufeatures	0.3.2	MIT OR Apache-2.0	https://crates.io/api/v1/crates/cpufeatures/0.3.2/download
+cargo	crc32fast	1.5.6	MIT OR Apache-2.0	https://crates.io/api/v1/crates/crc32fast/1.5.6/download
+cargo	crossbeam-channel	0.5.17	MIT OR Apache-2.0	https://crates.io/api/v1/crates/crossbeam-channel/0.5.17/download
+cargo	crossbeam-utils	0.8.23	MIT OR Apache-2.0	https://crates.io/api/v1/crates/crossbeam-utils/0.8.23/download
+cargo	crypto-common	0.2.2	MIT OR Apache-2.0	https://crates.io/api/v1/crates/crypto-common/0.2.2/download
+cargo	cssparser	0.38.0	MPL-2.0	https://crates.io/api/v1/crates/cssparser/0.38.0/download
+cargo	cssparser-macros	0.7.1	MPL-2.0	https://crates.io/api/v1/crates/cssparser-macros/0.7.1/download
+cargo	ctor	1.0.15	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/ctor/1.0.15/download
+cargo	darling	0.24.1	MIT	https://crates.io/api/v1/crates/darling/0.24.1/download
+cargo	darling_core	0.24.1	MIT	https://crates.io/api/v1/crates/darling_core/0.24.1/download
+cargo	darling_macro	0.24.1	MIT	https://crates.io/api/v1/crates/darling_macro/0.24.1/download
+cargo	dbus	0.9.12	Apache-2.0/MIT	https://crates.io/api/v1/crates/dbus/0.9.12/download
+cargo	deranged	0.5.9	MIT OR Apache-2.0	https://crates.io/api/v1/crates/deranged/0.5.9/download
+cargo	derive_more	2.1.1	MIT	https://crates.io/api/v1/crates/derive_more/2.1.1/download
+cargo	derive_more-impl	2.1.1	MIT	https://crates.io/api/v1/crates/derive_more-impl/2.1.1/download
+cargo	digest	0.11.3	MIT OR Apache-2.0	https://crates.io/api/v1/crates/digest/0.11.3/download
+cargo	dirs	7.0.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/dirs/7.0.0/download
+cargo	dirs-sys	0.5.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/dirs-sys/0.5.0/download
+cargo	dispatch2	0.3.1	Zlib OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/dispatch2/0.3.1/download
+cargo	displaydoc	0.2.7	MIT OR Apache-2.0	https://crates.io/api/v1/crates/displaydoc/0.2.7/download
+cargo	dlopen2	0.8.2	MIT	https://crates.io/api/v1/crates/dlopen2/0.8.2/download
+cargo	dlopen2_derive	0.4.3	MIT	https://crates.io/api/v1/crates/dlopen2_derive/0.4.3/download
+cargo	dom_query	0.30.1	MIT	https://crates.io/api/v1/crates/dom_query/0.30.1/download
+cargo	dpi	0.1.2	Apache-2.0 AND MIT	https://crates.io/api/v1/crates/dpi/0.1.2/download
+cargo	dtoa	1.0.11	MIT OR Apache-2.0	https://crates.io/api/v1/crates/dtoa/1.0.11/download
+cargo	dtoa-short	0.3.5	MPL-2.0	https://crates.io/api/v1/crates/dtoa-short/0.3.5/download
+cargo	dunce	1.0.5	CC0-1.0 OR MIT-0 OR Apache-2.0	https://crates.io/api/v1/crates/dunce/1.0.5/download
+cargo	dyn-clone	1.0.20	MIT OR Apache-2.0	https://crates.io/api/v1/crates/dyn-clone/1.0.20/download
+cargo	embed-resource	3.0.12	MIT	https://crates.io/api/v1/crates/embed-resource/3.0.12/download
+cargo	embed_plist	1.2.2	MIT OR Apache-2.0	https://crates.io/api/v1/crates/embed_plist/1.2.2/download
+cargo	equivalent	1.0.3	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/equivalent/1.0.3/download
+cargo	erased-serde	0.4.12	MIT OR Apache-2.0	https://crates.io/api/v1/crates/erased-serde/0.4.12/download
+cargo	errno	0.3.15	MIT OR Apache-2.0	https://crates.io/api/v1/crates/errno/0.3.15/download
+cargo	event-listener	5.4.2	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/event-listener/5.4.2/download
+cargo	event-listener-strategy	0.5.4	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/event-listener-strategy/0.5.4/download
+cargo	fallible-iterator	0.3.0	MIT/Apache-2.0	https://crates.io/api/v1/crates/fallible-iterator/0.3.0/download
+cargo	fallible-streaming-iterator	0.1.9	MIT/Apache-2.0	https://crates.io/api/v1/crates/fallible-streaming-iterator/0.1.9/download
+cargo	fastrand	2.5.0	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/fastrand/2.5.0/download
+cargo	fdeflate	0.3.7	MIT OR Apache-2.0	https://crates.io/api/v1/crates/fdeflate/0.3.7/download
+cargo	field-offset	0.3.7	MIT OR Apache-2.0	https://crates.io/api/v1/crates/field-offset/0.3.7/download
+cargo	find-msvc-tools	0.1.18	MIT OR Apache-2.0	https://crates.io/api/v1/crates/find-msvc-tools/0.1.18/download
+cargo	flate2	1.1.11	MIT OR Apache-2.0	https://crates.io/api/v1/crates/flate2/1.1.11/download
+cargo	fnv	1.0.7	Apache-2.0 / MIT	https://crates.io/api/v1/crates/fnv/1.0.7/download
+cargo	foldhash	0.1.5	Zlib	https://crates.io/api/v1/crates/foldhash/0.1.5/download
+cargo	foldhash	0.2.0	Zlib	https://crates.io/api/v1/crates/foldhash/0.2.0/download
+cargo	foreign-types	0.5.0	MIT/Apache-2.0	https://crates.io/api/v1/crates/foreign-types/0.5.0/download
+cargo	foreign-types-macros	0.2.4	MIT/Apache-2.0	https://crates.io/api/v1/crates/foreign-types-macros/0.2.4/download
+cargo	foreign-types-shared	0.3.1	MIT/Apache-2.0	https://crates.io/api/v1/crates/foreign-types-shared/0.3.1/download
+cargo	form_urlencoded	1.2.3	MIT OR Apache-2.0	https://crates.io/api/v1/crates/form_urlencoded/1.2.3/download
+cargo	fs-set-times	0.20.4	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/fs-set-times/0.20.4/download
+cargo	futures-channel	0.3.34	MIT OR Apache-2.0	https://crates.io/api/v1/crates/futures-channel/0.3.34/download
+cargo	futures-core	0.3.34	MIT OR Apache-2.0	https://crates.io/api/v1/crates/futures-core/0.3.34/download
+cargo	futures-executor	0.3.34	MIT OR Apache-2.0	https://crates.io/api/v1/crates/futures-executor/0.3.34/download
+cargo	futures-io	0.3.34	MIT OR Apache-2.0	https://crates.io/api/v1/crates/futures-io/0.3.34/download
+cargo	futures-macro	0.3.34	MIT OR Apache-2.0	https://crates.io/api/v1/crates/futures-macro/0.3.34/download
+cargo	futures-sink	0.3.34	MIT OR Apache-2.0	https://crates.io/api/v1/crates/futures-sink/0.3.34/download
+cargo	futures-task	0.3.34	MIT OR Apache-2.0	https://crates.io/api/v1/crates/futures-task/0.3.34/download
+cargo	futures-util	0.3.34	MIT OR Apache-2.0	https://crates.io/api/v1/crates/futures-util/0.3.34/download
+cargo	gdk	0.19.0	MIT	https://crates.io/api/v1/crates/gdk/0.19.0/download
+cargo	gdk-pixbuf	0.22.11	MIT	https://crates.io/api/v1/crates/gdk-pixbuf/0.22.11/download
+cargo	gdk-pixbuf-sys	0.22.9	MIT	https://crates.io/api/v1/crates/gdk-pixbuf-sys/0.22.9/download
+cargo	gdk-sys	0.19.0	MIT	https://crates.io/api/v1/crates/gdk-sys/0.19.0/download
+cargo	gdkwayland-sys	0.19.0	MIT	https://crates.io/api/v1/crates/gdkwayland-sys/0.19.0/download
+cargo	gdkx11	0.19.0	MIT	https://crates.io/api/v1/crates/gdkx11/0.19.0/download
+cargo	gdkx11-sys	0.19.0	MIT	https://crates.io/api/v1/crates/gdkx11-sys/0.19.0/download
+cargo	getrandom	0.3.4	MIT OR Apache-2.0	https://crates.io/api/v1/crates/getrandom/0.3.4/download
+cargo	getrandom	0.4.4	MIT OR Apache-2.0	https://crates.io/api/v1/crates/getrandom/0.4.4/download
+cargo	gio	0.22.11	MIT	https://crates.io/api/v1/crates/gio/0.22.11/download
+cargo	gio-sys	0.22.11	MIT	https://crates.io/api/v1/crates/gio-sys/0.22.11/download
+cargo	glib	0.22.11	MIT	https://crates.io/api/v1/crates/glib/0.22.11/download
+cargo	glib-macros	0.22.11	MIT	https://crates.io/api/v1/crates/glib-macros/0.22.11/download
+cargo	glib-sys	0.22.11	MIT	https://crates.io/api/v1/crates/glib-sys/0.22.11/download
+cargo	glob	0.3.4	MIT OR Apache-2.0	https://crates.io/api/v1/crates/glob/0.3.4/download
+cargo	gobject-sys	0.22.9	MIT	https://crates.io/api/v1/crates/gobject-sys/0.22.9/download
+cargo	gtk	0.19.0	MIT	https://crates.io/api/v1/crates/gtk/0.19.0/download
+cargo	gtk-sys	0.19.0	MIT	https://crates.io/api/v1/crates/gtk-sys/0.19.0/download
+cargo	gtk3-macros	0.19.0	MIT	https://crates.io/api/v1/crates/gtk3-macros/0.19.0/download
+cargo	hashbrown	0.12.3	MIT OR Apache-2.0	https://crates.io/api/v1/crates/hashbrown/0.12.3/download
+cargo	hashbrown	0.15.5	MIT OR Apache-2.0	https://crates.io/api/v1/crates/hashbrown/0.15.5/download
+cargo	hashbrown	0.17.2	MIT OR Apache-2.0	https://crates.io/api/v1/crates/hashbrown/0.17.2/download
+cargo	hashlink	0.10.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/hashlink/0.10.0/download
+cargo	heck	0.5.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/heck/0.5.0/download
+cargo	html5ever	0.40.1	MIT OR Apache-2.0	https://crates.io/api/v1/crates/html5ever/0.40.1/download
+cargo	http	1.6.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/http/1.6.0/download
+cargo	http-body	1.1.0	MIT	https://crates.io/api/v1/crates/http-body/1.1.0/download
+cargo	http-body-util	0.1.5	MIT	https://crates.io/api/v1/crates/http-body-util/0.1.5/download
+cargo	httparse	1.10.1	MIT OR Apache-2.0	https://crates.io/api/v1/crates/httparse/1.10.1/download
+cargo	hybrid-array	0.4.16	MIT OR Apache-2.0	https://crates.io/api/v1/crates/hybrid-array/0.4.16/download
+cargo	hyper	1.13.1	MIT	https://crates.io/api/v1/crates/hyper/1.13.1/download
+cargo	hyper-util	0.1.22	MIT	https://crates.io/api/v1/crates/hyper-util/0.1.22/download
+cargo	ico	0.6.0	MIT	https://crates.io/api/v1/crates/ico/0.6.0/download
+cargo	icu_collections	2.4.0	Unicode-3.0	https://crates.io/api/v1/crates/icu_collections/2.4.0/download
+cargo	icu_locale_core	2.4.0	Unicode-3.0	https://crates.io/api/v1/crates/icu_locale_core/2.4.0/download
+cargo	icu_normalizer	2.4.0	Unicode-3.0	https://crates.io/api/v1/crates/icu_normalizer/2.4.0/download
+cargo	icu_normalizer_data	2.4.0	Unicode-3.0	https://crates.io/api/v1/crates/icu_normalizer_data/2.4.0/download
+cargo	icu_properties	2.4.0	Unicode-3.0	https://crates.io/api/v1/crates/icu_properties/2.4.0/download
+cargo	icu_properties_data	2.4.0	Unicode-3.0	https://crates.io/api/v1/crates/icu_properties_data/2.4.0/download
+cargo	icu_provider	2.4.0	Unicode-3.0	https://crates.io/api/v1/crates/icu_provider/2.4.0/download
+cargo	ident_case	1.0.1	MIT/Apache-2.0	https://crates.io/api/v1/crates/ident_case/1.0.1/download
+cargo	idna	1.1.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/idna/1.1.0/download
+cargo	idna_adapter	1.2.2	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/idna_adapter/1.2.2/download
+cargo	indexmap	1.9.3	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/indexmap/1.9.3/download
+cargo	indexmap	2.15.0	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/indexmap/2.15.0/download
+cargo	infer	0.22.0	MIT	https://crates.io/api/v1/crates/infer/0.22.0/download
+cargo	io-extras	0.18.4	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/io-extras/0.18.4/download
+cargo	io-lifetimes	2.0.4	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/io-lifetimes/2.0.4/download
+cargo	ipnet	2.12.3	MIT OR Apache-2.0	https://crates.io/api/v1/crates/ipnet/2.12.3/download
+cargo	itoa	1.0.19	MIT OR Apache-2.0	https://crates.io/api/v1/crates/itoa/1.0.19/download
+cargo	javascriptcore-rs	2.1.0	MIT	https://crates.io/api/v1/crates/javascriptcore-rs/2.1.0/download
+cargo	javascriptcore-rs-sys	2.1.0	MIT	https://crates.io/api/v1/crates/javascriptcore-rs-sys/2.1.0/download
+cargo	jni	0.21.1	MIT/Apache-2.0	https://crates.io/api/v1/crates/jni/0.21.1/download
+cargo	jni-sys	0.3.1	MIT OR Apache-2.0	https://crates.io/api/v1/crates/jni-sys/0.3.1/download
+cargo	jni-sys	0.4.1	MIT OR Apache-2.0	https://crates.io/api/v1/crates/jni-sys/0.4.1/download
+cargo	jni-sys-macros	0.4.1	MIT OR Apache-2.0	https://crates.io/api/v1/crates/jni-sys-macros/0.4.1/download
+cargo	js-sys	0.3.107	MIT OR Apache-2.0	https://crates.io/api/v1/crates/js-sys/0.3.107/download
+cargo	json-patch	5.0.0	MIT/Apache-2.0	https://crates.io/api/v1/crates/json-patch/5.0.0/download
+cargo	jsonptr	0.8.2	MIT OR Apache-2.0	https://crates.io/api/v1/crates/jsonptr/0.8.2/download
+cargo	keyboard-types	0.8.3	MIT OR Apache-2.0	https://crates.io/api/v1/crates/keyboard-types/0.8.3/download
+cargo	libappindicator	0.10.0	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/libappindicator/0.10.0/download
+cargo	libappindicator-sys	0.10.0	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/libappindicator-sys/0.10.0/download
+cargo	libc	0.2.192	MIT OR Apache-2.0	https://crates.io/api/v1/crates/libc/0.2.192/download
+cargo	libdbus-sys	0.2.7	Apache-2.0/MIT	https://crates.io/api/v1/crates/libdbus-sys/0.2.7/download
+cargo	libloading	0.9.1	ISC	https://crates.io/api/v1/crates/libloading/0.9.1/download
+cargo	libredox	0.1.25	MIT	https://crates.io/api/v1/crates/libredox/0.1.25/download
+cargo	libsqlite3-sys	0.35.0	MIT	https://crates.io/api/v1/crates/libsqlite3-sys/0.35.0/download
+cargo	link-section	0.19.5	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/link-section/0.19.5/download
+cargo	linux-raw-sys	0.12.1	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/linux-raw-sys/0.12.1/download
+cargo	litemap	0.8.3	Unicode-3.0	https://crates.io/api/v1/crates/litemap/0.8.3/download
+cargo	lock_api	0.4.14	MIT OR Apache-2.0	https://crates.io/api/v1/crates/lock_api/0.4.14/download
+cargo	log	0.4.35	MIT OR Apache-2.0	https://crates.io/api/v1/crates/log/0.4.35/download
+cargo	markup5ever	0.40.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/markup5ever/0.40.0/download
+cargo	maybe-owned	0.3.4	MIT OR Apache-2.0	https://crates.io/api/v1/crates/maybe-owned/0.3.4/download
+cargo	memchr	2.8.4	Unlicense OR MIT	https://crates.io/api/v1/crates/memchr/2.8.4/download
+cargo	memoffset	0.9.1	MIT	https://crates.io/api/v1/crates/memoffset/0.9.1/download
+cargo	mime	0.3.18	MIT OR Apache-2.0	https://crates.io/api/v1/crates/mime/0.3.18/download
+cargo	miniz_oxide	0.8.9	MIT OR Zlib OR Apache-2.0	https://crates.io/api/v1/crates/miniz_oxide/0.8.9/download
+cargo	miniz_oxide	0.9.1	MIT OR Zlib OR Apache-2.0	https://crates.io/api/v1/crates/miniz_oxide/0.9.1/download
+cargo	mio	1.2.6	MIT	https://crates.io/api/v1/crates/mio/1.2.6/download
+cargo	muda	0.22.3	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/muda/0.22.3/download
+cargo	ndk	0.9.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/ndk/0.9.0/download
+cargo	ndk-context	0.1.1	MIT OR Apache-2.0	https://crates.io/api/v1/crates/ndk-context/0.1.1/download
+cargo	ndk-sys	0.6.0+11769913	MIT OR Apache-2.0	https://crates.io/api/v1/crates/ndk-sys/0.6.0+11769913/download
+cargo	new_debug_unreachable	1.0.6	MIT	https://crates.io/api/v1/crates/new_debug_unreachable/1.0.6/download
+cargo	num-conv	0.2.2	MIT OR Apache-2.0	https://crates.io/api/v1/crates/num-conv/0.2.2/download
+cargo	num_enum	0.7.6	BSD-3-Clause OR MIT OR Apache-2.0	https://crates.io/api/v1/crates/num_enum/0.7.6/download
+cargo	num_enum_derive	0.7.6	BSD-3-Clause OR MIT OR Apache-2.0	https://crates.io/api/v1/crates/num_enum_derive/0.7.6/download
+cargo	objc2	0.6.5	MIT	https://crates.io/api/v1/crates/objc2/0.6.5/download
+cargo	objc2-app-kit	0.3.2	Zlib OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/objc2-app-kit/0.3.2/download
+cargo	objc2-cloud-kit	0.3.2	Zlib OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/objc2-cloud-kit/0.3.2/download
+cargo	objc2-core-data	0.3.2	Zlib OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/objc2-core-data/0.3.2/download
+cargo	objc2-core-foundation	0.3.2	Zlib OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/objc2-core-foundation/0.3.2/download
+cargo	objc2-core-graphics	0.3.2	Zlib OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/objc2-core-graphics/0.3.2/download
+cargo	objc2-core-image	0.3.2	Zlib OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/objc2-core-image/0.3.2/download
+cargo	objc2-core-location	0.3.2	Zlib OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/objc2-core-location/0.3.2/download
+cargo	objc2-core-text	0.3.2	Zlib OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/objc2-core-text/0.3.2/download
+cargo	objc2-encode	4.1.0	MIT	https://crates.io/api/v1/crates/objc2-encode/4.1.0/download
+cargo	objc2-exception-helper	0.1.1	Zlib OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/objc2-exception-helper/0.1.1/download
+cargo	objc2-foundation	0.3.2	MIT	https://crates.io/api/v1/crates/objc2-foundation/0.3.2/download
+cargo	objc2-io-surface	0.3.2	Zlib OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/objc2-io-surface/0.3.2/download
+cargo	objc2-quartz-core	0.3.2	Zlib OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/objc2-quartz-core/0.3.2/download
+cargo	objc2-ui-kit	0.3.2	Zlib OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/objc2-ui-kit/0.3.2/download
+cargo	objc2-uniform-type-identifiers	0.3.2	Zlib OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/objc2-uniform-type-identifiers/0.3.2/download
+cargo	objc2-user-notifications	0.3.2	Zlib OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/objc2-user-notifications/0.3.2/download
+cargo	objc2-web-kit	0.3.2	Zlib OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/objc2-web-kit/0.3.2/download
+cargo	once_cell	1.21.4	MIT OR Apache-2.0	https://crates.io/api/v1/crates/once_cell/1.21.4/download
+cargo	option-ext	0.2.0	MPL-2.0	https://crates.io/api/v1/crates/option-ext/0.2.0/download
+cargo	pango	0.22.9	MIT	https://crates.io/api/v1/crates/pango/0.22.9/download
+cargo	pango-sys	0.22.11	MIT	https://crates.io/api/v1/crates/pango-sys/0.22.11/download
+cargo	parking	2.2.1	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/parking/2.2.1/download
+cargo	parking_lot	0.12.5	MIT OR Apache-2.0	https://crates.io/api/v1/crates/parking_lot/0.12.5/download
+cargo	parking_lot_core	0.9.12	MIT OR Apache-2.0	https://crates.io/api/v1/crates/parking_lot_core/0.9.12/download
+cargo	percent-encoding	2.3.2	MIT OR Apache-2.0	https://crates.io/api/v1/crates/percent-encoding/2.3.2/download
+cargo	phf	0.14.0	MIT	https://crates.io/api/v1/crates/phf/0.14.0/download
+cargo	phf_codegen	0.14.0	MIT	https://crates.io/api/v1/crates/phf_codegen/0.14.0/download
+cargo	phf_generator	0.14.0	MIT	https://crates.io/api/v1/crates/phf_generator/0.14.0/download
+cargo	phf_macros	0.14.0	MIT	https://crates.io/api/v1/crates/phf_macros/0.14.0/download
+cargo	phf_shared	0.14.0	MIT	https://crates.io/api/v1/crates/phf_shared/0.14.0/download
+cargo	pin-project-lite	0.2.19	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/pin-project-lite/0.2.19/download
+cargo	pkg-config	0.3.34	MIT OR Apache-2.0	https://crates.io/api/v1/crates/pkg-config/0.3.34/download
+cargo	plist	1.11.0	MIT	https://crates.io/api/v1/crates/plist/1.11.0/download
+cargo	png	0.18.1	MIT OR Apache-2.0	https://crates.io/api/v1/crates/png/0.18.1/download
+cargo	potential_utf	0.1.6	Unicode-3.0	https://crates.io/api/v1/crates/potential_utf/0.1.6/download
+cargo	powerfmt	0.2.1	MIT OR Apache-2.0	https://crates.io/api/v1/crates/powerfmt/0.2.1/download
+cargo	precomputed-hash	0.1.1	MIT	https://crates.io/api/v1/crates/precomputed-hash/0.1.1/download
+cargo	proc-macro-crate	3.5.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/proc-macro-crate/3.5.0/download
+cargo	proc-macro2	1.0.107	MIT OR Apache-2.0	https://crates.io/api/v1/crates/proc-macro2/1.0.107/download
+cargo	quick-xml	0.42.0	MIT	https://crates.io/api/v1/crates/quick-xml/0.42.0/download
+cargo	quote	1.0.47	MIT OR Apache-2.0	https://crates.io/api/v1/crates/quote/1.0.47/download
+cargo	r-efi	5.3.0	MIT OR Apache-2.0 OR LGPL-2.1-or-later	https://crates.io/api/v1/crates/r-efi/5.3.0/download
+cargo	r-efi	7.2.0	MIT OR Apache-2.0 OR LGPL-2.1-or-later	https://crates.io/api/v1/crates/r-efi/7.2.0/download
+cargo	raw-window-handle	0.6.2	MIT OR Apache-2.0 OR Zlib	https://crates.io/api/v1/crates/raw-window-handle/0.6.2/download
+cargo	redox_syscall	0.5.18	MIT	https://crates.io/api/v1/crates/redox_syscall/0.5.18/download
+cargo	redox_users	0.5.3	MIT	https://crates.io/api/v1/crates/redox_users/0.5.3/download
+cargo	regex	1.13.2	MIT OR Apache-2.0	https://crates.io/api/v1/crates/regex/1.13.2/download
+cargo	regex-automata	0.4.19	MIT OR Apache-2.0	https://crates.io/api/v1/crates/regex-automata/0.4.19/download
+cargo	regex-syntax	0.8.12	MIT OR Apache-2.0	https://crates.io/api/v1/crates/regex-syntax/0.8.12/download
+cargo	reqwest	0.13.5	MIT OR Apache-2.0	https://crates.io/api/v1/crates/reqwest/0.13.5/download
+cargo	rfd	0.18.0	MIT	https://crates.io/api/v1/crates/rfd/0.18.0/download
+cargo	rusqlite	0.37.0	MIT	https://crates.io/api/v1/crates/rusqlite/0.37.0/download
+cargo	rustc-hash	2.1.5	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/rustc-hash/2.1.5/download
+cargo	rustc_version	0.4.1	MIT OR Apache-2.0	https://crates.io/api/v1/crates/rustc_version/0.4.1/download
+cargo	rustix	1.1.6	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/rustix/1.1.6/download
+cargo	rustix-linux-procfs	0.1.1	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/rustix-linux-procfs/0.1.1/download
+cargo	rustversion	1.0.23	MIT OR Apache-2.0	https://crates.io/api/v1/crates/rustversion/1.0.23/download
+cargo	same-file	1.0.6	Unlicense/MIT	https://crates.io/api/v1/crates/same-file/1.0.6/download
+cargo	schemars	0.8.22	MIT	https://crates.io/api/v1/crates/schemars/0.8.22/download
+cargo	schemars_derive	0.8.22	MIT	https://crates.io/api/v1/crates/schemars_derive/0.8.22/download
+cargo	scopeguard	1.2.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/scopeguard/1.2.0/download
+cargo	selectors	0.41.0	MPL-2.0	https://crates.io/api/v1/crates/selectors/0.41.0/download
+cargo	semver	1.0.28	MIT OR Apache-2.0	https://crates.io/api/v1/crates/semver/1.0.28/download
+cargo	serde	1.0.230	MIT OR Apache-2.0	https://crates.io/api/v1/crates/serde/1.0.230/download
+cargo	serde-untagged	0.1.9	MIT OR Apache-2.0	https://crates.io/api/v1/crates/serde-untagged/0.1.9/download
+cargo	serde_core	1.0.230	MIT OR Apache-2.0	https://crates.io/api/v1/crates/serde_core/1.0.230/download
+cargo	serde_derive	1.0.230	MIT OR Apache-2.0	https://crates.io/api/v1/crates/serde_derive/1.0.230/download
+cargo	serde_derive_internals	0.29.1	MIT OR Apache-2.0	https://crates.io/api/v1/crates/serde_derive_internals/0.29.1/download
+cargo	serde_json	1.0.157	MIT OR Apache-2.0	https://crates.io/api/v1/crates/serde_json/1.0.157/download
+cargo	serde_repr	0.1.21	MIT OR Apache-2.0	https://crates.io/api/v1/crates/serde_repr/0.1.21/download
+cargo	serde_spanned	1.1.3	MIT OR Apache-2.0	https://crates.io/api/v1/crates/serde_spanned/1.1.3/download
+cargo	serde_with	3.25.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/serde_with/3.25.0/download
+cargo	serde_with_macros	3.25.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/serde_with_macros/3.25.0/download
+cargo	serialize-to-javascript	0.1.2	MIT OR Apache-2.0	https://crates.io/api/v1/crates/serialize-to-javascript/0.1.2/download
+cargo	serialize-to-javascript-impl	0.1.2	MIT OR Apache-2.0	https://crates.io/api/v1/crates/serialize-to-javascript-impl/0.1.2/download
+cargo	servo_arc	0.5.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/servo_arc/0.5.0/download
+cargo	sha2	0.11.3	MIT OR Apache-2.0	https://crates.io/api/v1/crates/sha2/0.11.3/download
+cargo	shlex	2.0.1	MIT OR Apache-2.0	https://crates.io/api/v1/crates/shlex/2.0.1/download
+cargo	simd-adler32	0.3.10	MIT	https://crates.io/api/v1/crates/simd-adler32/0.3.10/download
+cargo	siphasher	1.0.5	MIT OR Apache-2.0	https://crates.io/api/v1/crates/siphasher/1.0.5/download
+cargo	slab	0.4.12	MIT	https://crates.io/api/v1/crates/slab/0.4.12/download
+cargo	smallvec	1.16.7	MIT OR Apache-2.0	https://crates.io/api/v1/crates/smallvec/1.16.7/download
+cargo	socket2	0.6.7	MIT OR Apache-2.0	https://crates.io/api/v1/crates/socket2/0.6.7/download
+cargo	soup3	0.9.0	MIT	https://crates.io/api/v1/crates/soup3/0.9.0/download
+cargo	soup3-sys	0.9.0	MIT	https://crates.io/api/v1/crates/soup3-sys/0.9.0/download
+cargo	stable_deref_trait	1.2.1	MIT OR Apache-2.0	https://crates.io/api/v1/crates/stable_deref_trait/1.2.1/download
+cargo	static_vcruntime	3.0.0	MIT OR Apache-2.0 OR Zlib	https://crates.io/api/v1/crates/static_vcruntime/3.0.0/download
+cargo	streaming-iterator	0.1.9	MIT OR Apache-2.0	https://crates.io/api/v1/crates/streaming-iterator/0.1.9/download
+cargo	string_cache	0.11.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/string_cache/0.11.0/download
+cargo	string_cache_codegen	0.11.2	MIT OR Apache-2.0	https://crates.io/api/v1/crates/string_cache_codegen/0.11.2/download
+cargo	strsim	0.11.1	MIT	https://crates.io/api/v1/crates/strsim/0.11.1/download
+cargo	swift-rs	1.0.9	MIT OR Apache-2.0	https://crates.io/api/v1/crates/swift-rs/1.0.9/download
+cargo	syn	2.0.119	MIT OR Apache-2.0	https://crates.io/api/v1/crates/syn/2.0.119/download
+cargo	syn	3.0.10	MIT OR Apache-2.0	https://crates.io/api/v1/crates/syn/3.0.10/download
+cargo	sync_wrapper	1.0.3	Apache-2.0	https://crates.io/api/v1/crates/sync_wrapper/1.0.3/download
+cargo	synstructure	0.14.0	MIT	https://crates.io/api/v1/crates/synstructure/0.14.0/download
+cargo	system-deps	7.0.8	MIT OR Apache-2.0	https://crates.io/api/v1/crates/system-deps/7.0.8/download
+cargo	system-deps	9.0.1	MIT OR Apache-2.0	https://crates.io/api/v1/crates/system-deps/9.0.1/download
+cargo	tao	0.38.0	Apache-2.0	https://crates.io/api/v1/crates/tao/0.38.0/download
+cargo	tao-macros	0.1.4	MIT OR Apache-2.0	https://crates.io/api/v1/crates/tao-macros/0.1.4/download
+cargo	target-lexicon	0.13.5	Apache-2.0 WITH LLVM-exception	https://crates.io/api/v1/crates/target-lexicon/0.13.5/download
+cargo	tauri	2.13.1	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/tauri/2.13.1/download
+cargo	tauri-build	2.8.1	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/tauri-build/2.8.1/download
+cargo	tauri-codegen	2.8.1	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/tauri-codegen/2.8.1/download
+cargo	tauri-macros	2.8.1	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/tauri-macros/2.8.1/download
+cargo	tauri-plugin	2.8.1	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/tauri-plugin/2.8.1/download
+cargo	tauri-plugin-dialog	2.9.0	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/tauri-plugin-dialog/2.9.0/download
+cargo	tauri-plugin-fs	2.8.0	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/tauri-plugin-fs/2.8.0/download
+cargo	tauri-runtime	2.13.1	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/tauri-runtime/2.13.1/download
+cargo	tauri-runtime-wry	2.14.0	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/tauri-runtime-wry/2.14.0/download
+cargo	tauri-utils	2.11.1	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/tauri-utils/2.11.1/download
+cargo	tauri-winres	0.3.7	MIT	https://crates.io/api/v1/crates/tauri-winres/0.3.7/download
+cargo	tempfile	3.27.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/tempfile/3.27.0/download
+cargo	tendril	0.5.1	MIT OR Apache-2.0	https://crates.io/api/v1/crates/tendril/0.5.1/download
+cargo	thiserror	1.0.69	MIT OR Apache-2.0	https://crates.io/api/v1/crates/thiserror/1.0.69/download
+cargo	thiserror	2.0.21	MIT OR Apache-2.0	https://crates.io/api/v1/crates/thiserror/2.0.21/download
+cargo	thiserror-impl	1.0.69	MIT OR Apache-2.0	https://crates.io/api/v1/crates/thiserror-impl/1.0.69/download
+cargo	thiserror-impl	2.0.21	MIT OR Apache-2.0	https://crates.io/api/v1/crates/thiserror-impl/2.0.21/download
+cargo	time	0.3.55	MIT OR Apache-2.0	https://crates.io/api/v1/crates/time/0.3.55/download
+cargo	time-core	0.1.9	MIT OR Apache-2.0	https://crates.io/api/v1/crates/time-core/0.1.9/download
+cargo	time-macros	0.2.32	MIT OR Apache-2.0	https://crates.io/api/v1/crates/time-macros/0.2.32/download
+cargo	tinystr	0.8.5	Unicode-3.0	https://crates.io/api/v1/crates/tinystr/0.8.5/download
+cargo	tokio	1.55.0	MIT	https://crates.io/api/v1/crates/tokio/1.55.0/download
+cargo	tokio-util	0.7.20	MIT	https://crates.io/api/v1/crates/tokio-util/0.7.20/download
+cargo	toml	1.2.3+spec-1.1.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/toml/1.2.3+spec-1.1.0/download
+cargo	toml_datetime	1.1.3+spec-1.1.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/toml_datetime/1.1.3+spec-1.1.0/download
+cargo	toml_edit	0.25.22+spec-1.1.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/toml_edit/0.25.22+spec-1.1.0/download
+cargo	toml_parser	1.1.7+spec-1.1.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/toml_parser/1.1.7+spec-1.1.0/download
+cargo	toml_writer	1.2.0+spec-1.1.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/toml_writer/1.2.0+spec-1.1.0/download
+cargo	tower	0.5.3	MIT	https://crates.io/api/v1/crates/tower/0.5.3/download
+cargo	tower-http	0.6.11	MIT	https://crates.io/api/v1/crates/tower-http/0.6.11/download
+cargo	tower-layer	0.3.3	MIT	https://crates.io/api/v1/crates/tower-layer/0.3.3/download
+cargo	tower-service	0.3.3	MIT	https://crates.io/api/v1/crates/tower-service/0.3.3/download
+cargo	tracing	0.1.45	MIT	https://crates.io/api/v1/crates/tracing/0.1.45/download
+cargo	tracing-core	0.1.37	MIT	https://crates.io/api/v1/crates/tracing-core/0.1.37/download
+cargo	tray-icon	0.27.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/tray-icon/0.27.0/download
+cargo	tree-sitter	0.25.10	MIT	https://crates.io/api/v1/crates/tree-sitter/0.25.10/download
+cargo	tree-sitter-c	0.24.2	MIT	https://crates.io/api/v1/crates/tree-sitter-c/0.24.2/download
+cargo	tree-sitter-cpp	0.23.4	MIT	https://crates.io/api/v1/crates/tree-sitter-cpp/0.23.4/download
+cargo	tree-sitter-go	0.25.0	MIT	https://crates.io/api/v1/crates/tree-sitter-go/0.25.0/download
+cargo	tree-sitter-language	0.1.9	MIT	https://crates.io/api/v1/crates/tree-sitter-language/0.1.9/download
+cargo	tree-sitter-rust	0.24.2	MIT	https://crates.io/api/v1/crates/tree-sitter-rust/0.24.2/download
+cargo	try-lock	0.2.5	MIT	https://crates.io/api/v1/crates/try-lock/0.2.5/download
+cargo	typeid	1.0.3	MIT OR Apache-2.0	https://crates.io/api/v1/crates/typeid/1.0.3/download
+cargo	typenum	1.20.1	MIT OR Apache-2.0	https://crates.io/api/v1/crates/typenum/1.20.1/download
+cargo	unicode-ident	1.0.27	(MIT OR Apache-2.0) AND Unicode-3.0	https://crates.io/api/v1/crates/unicode-ident/1.0.27/download
+cargo	unicode-segmentation	1.14.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/unicode-segmentation/1.14.0/download
+cargo	url	2.5.9	MIT OR Apache-2.0	https://crates.io/api/v1/crates/url/2.5.9/download
+cargo	urlpattern	0.6.0	MIT	https://crates.io/api/v1/crates/urlpattern/0.6.0/download
+cargo	utf8_iter	1.1.0	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/utf8_iter/1.1.0/download
+cargo	utf_types	1.0.0	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/utf_types/1.0.0/download
+cargo	uuid	1.29.3	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/uuid/1.29.3/download
+cargo	vcpkg	0.2.15	MIT/Apache-2.0	https://crates.io/api/v1/crates/vcpkg/0.2.15/download
+cargo	version-compare	0.2.2	MIT	https://crates.io/api/v1/crates/version-compare/0.2.2/download
+cargo	version_check	0.9.5	MIT/Apache-2.0	https://crates.io/api/v1/crates/version_check/0.9.5/download
+cargo	vswhom	0.1.0	MIT	https://crates.io/api/v1/crates/vswhom/0.1.0/download
+cargo	vswhom-sys	0.1.3	MIT	https://crates.io/api/v1/crates/vswhom-sys/0.1.3/download
+cargo	walkdir	2.5.1	Unlicense/MIT	https://crates.io/api/v1/crates/walkdir/2.5.1/download
+cargo	want	0.3.2	MIT	https://crates.io/api/v1/crates/want/0.3.2/download
+cargo	wasi	0.11.1+wasi-snapshot-preview1	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/wasi/0.11.1+wasi-snapshot-preview1/download
+cargo	wasip2	1.0.4+wasi-0.2.12	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/wasip2/1.0.4+wasi-0.2.12/download
+cargo	wasm-bindgen	0.2.130	MIT OR Apache-2.0	https://crates.io/api/v1/crates/wasm-bindgen/0.2.130/download
+cargo	wasm-bindgen-futures	0.4.80	MIT OR Apache-2.0	https://crates.io/api/v1/crates/wasm-bindgen-futures/0.4.80/download
+cargo	wasm-bindgen-macro	0.2.130	MIT OR Apache-2.0	https://crates.io/api/v1/crates/wasm-bindgen-macro/0.2.130/download
+cargo	wasm-bindgen-macro-support	0.2.130	MIT OR Apache-2.0	https://crates.io/api/v1/crates/wasm-bindgen-macro-support/0.2.130/download
+cargo	wasm-bindgen-shared	0.2.130	MIT OR Apache-2.0	https://crates.io/api/v1/crates/wasm-bindgen-shared/0.2.130/download
+cargo	wasm-streams	0.5.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/wasm-streams/0.5.0/download
+cargo	web-sys	0.3.107	MIT OR Apache-2.0	https://crates.io/api/v1/crates/web-sys/0.3.107/download
+cargo	web-time	1.1.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/web-time/1.1.0/download
+cargo	web_atoms	0.3.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/web_atoms/0.3.0/download
+cargo	webkit2gtk	3.1.0	MIT	https://crates.io/api/v1/crates/webkit2gtk/3.1.0/download
+cargo	webkit2gtk-sys	3.1.0	MIT	https://crates.io/api/v1/crates/webkit2gtk-sys/3.1.0/download
+cargo	webview2-com	0.39.1	MIT	https://crates.io/api/v1/crates/webview2-com/0.39.1/download
+cargo	webview2-com-macros	0.8.1	MIT	https://crates.io/api/v1/crates/webview2-com-macros/0.8.1/download
+cargo	webview2-com-sys	0.39.1	MIT	https://crates.io/api/v1/crates/webview2-com-sys/0.39.1/download
+cargo	winapi	0.3.9	MIT/Apache-2.0	https://crates.io/api/v1/crates/winapi/0.3.9/download
+cargo	winapi-i686-pc-windows-gnu	0.4.0	MIT/Apache-2.0	https://crates.io/api/v1/crates/winapi-i686-pc-windows-gnu/0.4.0/download
+cargo	winapi-util	0.1.11	Unlicense OR MIT	https://crates.io/api/v1/crates/winapi-util/0.1.11/download
+cargo	winapi-x86_64-pc-windows-gnu	0.4.0	MIT/Apache-2.0	https://crates.io/api/v1/crates/winapi-x86_64-pc-windows-gnu/0.4.0/download
+cargo	window-vibrancy	0.8.1	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/window-vibrancy/0.8.1/download
+cargo	windows	0.62.2	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows/0.62.2/download
+cargo	windows-collections	0.3.2	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows-collections/0.3.2/download
+cargo	windows-core	0.62.2	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows-core/0.62.2/download
+cargo	windows-future	0.3.2	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows-future/0.3.2/download
+cargo	windows-implement	0.60.2	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows-implement/0.60.2/download
+cargo	windows-interface	0.59.3	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows-interface/0.59.3/download
+cargo	windows-link	0.101.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows-link/0.101.0/download
+cargo	windows-link	0.2.1	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows-link/0.2.1/download
+cargo	windows-numerics	0.3.1	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows-numerics/0.3.1/download
+cargo	windows-result	0.4.1	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows-result/0.4.1/download
+cargo	windows-strings	0.5.1	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows-strings/0.5.1/download
+cargo	windows-sys	0.101.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows-sys/0.101.0/download
+cargo	windows-sys	0.45.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows-sys/0.45.0/download
+cargo	windows-sys	0.59.0	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows-sys/0.59.0/download
+cargo	windows-sys	0.61.2	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows-sys/0.61.2/download
+cargo	windows-targets	0.42.2	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows-targets/0.42.2/download
+cargo	windows-targets	0.52.6	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows-targets/0.52.6/download
+cargo	windows-threading	0.2.1	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows-threading/0.2.1/download
+cargo	windows-version	0.1.7	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows-version/0.1.7/download
+cargo	windows_aarch64_gnullvm	0.42.2	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows_aarch64_gnullvm/0.42.2/download
+cargo	windows_aarch64_gnullvm	0.52.6	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows_aarch64_gnullvm/0.52.6/download
+cargo	windows_aarch64_msvc	0.42.2	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows_aarch64_msvc/0.42.2/download
+cargo	windows_aarch64_msvc	0.52.6	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows_aarch64_msvc/0.52.6/download
+cargo	windows_i686_gnu	0.42.2	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows_i686_gnu/0.42.2/download
+cargo	windows_i686_gnu	0.52.6	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows_i686_gnu/0.52.6/download
+cargo	windows_i686_gnullvm	0.52.6	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows_i686_gnullvm/0.52.6/download
+cargo	windows_i686_msvc	0.42.2	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows_i686_msvc/0.42.2/download
+cargo	windows_i686_msvc	0.52.6	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows_i686_msvc/0.52.6/download
+cargo	windows_x86_64_gnu	0.42.2	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows_x86_64_gnu/0.42.2/download
+cargo	windows_x86_64_gnu	0.52.6	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows_x86_64_gnu/0.52.6/download
+cargo	windows_x86_64_gnullvm	0.42.2	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows_x86_64_gnullvm/0.42.2/download
+cargo	windows_x86_64_gnullvm	0.52.6	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows_x86_64_gnullvm/0.52.6/download
+cargo	windows_x86_64_msvc	0.42.2	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows_x86_64_msvc/0.42.2/download
+cargo	windows_x86_64_msvc	0.52.6	MIT OR Apache-2.0	https://crates.io/api/v1/crates/windows_x86_64_msvc/0.52.6/download
+cargo	winnow	1.0.5	MIT	https://crates.io/api/v1/crates/winnow/1.0.5/download
+cargo	winreg	0.56.0	MIT	https://crates.io/api/v1/crates/winreg/0.56.0/download
+cargo	winx	0.36.5	Apache-2.0 WITH LLVM-exception	https://crates.io/api/v1/crates/winx/0.36.5/download
+cargo	wit-bindgen	0.57.1	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	https://crates.io/api/v1/crates/wit-bindgen/0.57.1/download
+cargo	writeable	0.6.4	Unicode-3.0	https://crates.io/api/v1/crates/writeable/0.6.4/download
+cargo	wry	0.58.2	Apache-2.0 OR MIT	https://crates.io/api/v1/crates/wry/0.58.2/download
+cargo	x11	2.21.0	MIT	https://crates.io/api/v1/crates/x11/2.21.0/download
+cargo	x11-dl	2.21.0	MIT	https://crates.io/api/v1/crates/x11-dl/2.21.0/download
+cargo	yoke	0.8.4	Unicode-3.0	https://crates.io/api/v1/crates/yoke/0.8.4/download
+cargo	yoke-derive	0.8.4	Unicode-3.0	https://crates.io/api/v1/crates/yoke-derive/0.8.4/download
+cargo	zerofrom	0.1.8	Unicode-3.0	https://crates.io/api/v1/crates/zerofrom/0.1.8/download
+cargo	zerofrom-derive	0.1.8	Unicode-3.0	https://crates.io/api/v1/crates/zerofrom-derive/0.1.8/download
+cargo	zerotrie	0.2.5	Unicode-3.0	https://crates.io/api/v1/crates/zerotrie/0.2.5/download
+cargo	zerovec	0.11.9	Unicode-3.0	https://crates.io/api/v1/crates/zerovec/0.11.9/download
+cargo	zerovec-derive	0.11.7	Unicode-3.0	https://crates.io/api/v1/crates/zerovec-derive/0.11.7/download
+cargo	zlib-rs	0.6.10	Zlib	https://crates.io/api/v1/crates/zlib-rs/0.6.10/download
+cargo	zmij	1.0.23	MIT	https://crates.io/api/v1/crates/zmij/1.0.23/download
+npm	@babel/code-frame	7.29.20	MIT	https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.29.20.tgz
+npm	@babel/helper-validator-identifier	7.29.20	MIT	https://registry.npmjs.org/@babel/helper-validator-identifier/-/helper-validator-identifier-7.29.20.tgz
+npm	@babel/runtime	7.29.20	MIT	https://registry.npmjs.org/@babel/runtime/-/runtime-7.29.20.tgz
+npm	@biomejs/biome	2.6.11	MIT OR Apache-2.0	https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.11.tgz
+npm	@biomejs/cli-android-arm64	2.6.11	MIT OR Apache-2.0	https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.11.tgz
+npm	@biomejs/cli-android-x64	2.6.11	MIT OR Apache-2.0	https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.11.tgz
+npm	@biomejs/cli-darwin-arm64	2.6.11	MIT OR Apache-2.0	https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.11.tgz
+npm	@biomejs/cli-darwin-x64	2.6.11	MIT OR Apache-2.0	https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.11.tgz
+npm	@biomejs/cli-linux-arm64	2.6.11	MIT OR Apache-2.0	https://registry.npmjs.org/@biomejs/cli-linux-arm64/-/cli-linux-arm64-2.6.11.tgz
+npm	@biomejs/cli-linux-arm64-musl	2.6.11	MIT OR Apache-2.0	https://registry.npmjs.org/@biomejs/cli-linux-arm64-musl/-/cli-linux-arm64-musl-2.6.11.tgz
+npm	@biomejs/cli-linux-x64	2.6.11	MIT OR Apache-2.0	https://registry.npmjs.org/@biomejs/cli-linux-x64/-/cli-linux-x64-2.6.11.tgz
+npm	@biomejs/cli-linux-x64-musl	2.6.11	MIT OR Apache-2.0	https://registry.npmjs.org/@biomejs/cli-linux-x64-musl/-/cli-linux-x64-musl-2.6.11.tgz
+npm	@biomejs/cli-win32-arm64	2.6.11	MIT OR Apache-2.0	https://registry.npmjs.org/@biomejs/cli-win32-arm64/-/cli-win32-arm64-2.6.11.tgz
+npm	@biomejs/cli-win32-x64	2.6.11	MIT OR Apache-2.0	https://registry.npmjs.org/@biomejs/cli-win32-x64/-/cli-win32-x64-2.6.11.tgz
+npm	@exodus/bytes	1.16.0	MIT	https://registry.npmjs.org/@exodus/bytes/-/bytes-1.16.0.tgz
+npm	@jridgewell/resolve-uri	3.1.3	MIT	https://registry.npmjs.org/@jridgewell/resolve-uri/-/resolve-uri-3.1.3.tgz
+npm	@jridgewell/sourcemap-codec	1.6.0	MIT	https://registry.npmjs.org/@jridgewell/sourcemap-codec/-/sourcemap-codec-1.6.0.tgz
+npm	@jridgewell/trace-mapping	0.3.31	MIT	https://registry.npmjs.org/@jridgewell/trace-mapping/-/trace-mapping-0.3.31.tgz
+npm	@oxc-project/types	0.163.0	MIT	https://registry.npmjs.org/@oxc-project/types/-/types-0.163.0.tgz
+npm	@rolldown/binding-android-arm-eabi	1.5.1	MIT	https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.5.1.tgz
+npm	@rolldown/binding-android-arm64	1.5.1	MIT	https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.5.1.tgz
+npm	@rolldown/binding-darwin-arm64	1.5.1	MIT	https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.5.1.tgz
+npm	@rolldown/binding-darwin-x64	1.5.1	MIT	https://registry.npmjs.org/@rolldown/binding-darwin-x64/-/binding-darwin-x64-1.5.1.tgz
+npm	@rolldown/binding-freebsd-x64	1.5.1	MIT	https://registry.npmjs.org/@rolldown/binding-freebsd-x64/-/binding-freebsd-x64-1.5.1.tgz
+npm	@rolldown/binding-linux-arm-gnueabihf	1.5.1	MIT	https://registry.npmjs.org/@rolldown/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-1.5.1.tgz
+npm	@rolldown/binding-linux-arm64-gnu	1.5.1	MIT	https://registry.npmjs.org/@rolldown/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-1.5.1.tgz
+npm	@rolldown/binding-linux-arm64-musl	1.5.1	MIT	https://registry.npmjs.org/@rolldown/binding-linux-arm64-musl/-/binding-linux-arm64-musl-1.5.1.tgz
+npm	@rolldown/binding-linux-ppc64-gnu	1.5.1	MIT	https://registry.npmjs.org/@rolldown/binding-linux-ppc64-gnu/-/binding-linux-ppc64-gnu-1.5.1.tgz
+npm	@rolldown/binding-linux-s390x-gnu	1.5.1	MIT	https://registry.npmjs.org/@rolldown/binding-linux-s390x-gnu/-/binding-linux-s390x-gnu-1.5.1.tgz
+npm	@rolldown/binding-linux-x64-gnu	1.5.1	MIT	https://registry.npmjs.org/@rolldown/binding-linux-x64-gnu/-/binding-linux-x64-gnu-1.5.1.tgz
+npm	@rolldown/binding-linux-x64-musl	1.5.1	MIT	https://registry.npmjs.org/@rolldown/binding-linux-x64-musl/-/binding-linux-x64-musl-1.5.1.tgz
+npm	@rolldown/binding-openharmony-arm64	1.5.1	MIT	https://registry.npmjs.org/@rolldown/binding-openharmony-arm64/-/binding-openharmony-arm64-1.5.1.tgz
+npm	@rolldown/binding-wasm32-wasi	1.5.1	MIT	https://registry.npmjs.org/@rolldown/binding-wasm32-wasi/-/binding-wasm32-wasi-1.5.1.tgz
+npm	@rolldown/binding-win32-arm64-msvc	1.5.1	MIT	https://registry.npmjs.org/@rolldown/binding-win32-arm64-msvc/-/binding-win32-arm64-msvc-1.5.1.tgz
+npm	@rolldown/binding-win32-x64-msvc	1.5.1	MIT	https://registry.npmjs.org/@rolldown/binding-win32-x64-msvc/-/binding-win32-x64-msvc-1.5.1.tgz
+npm	@rolldown/pluginutils	1.1.2	MIT	https://registry.npmjs.org/@rolldown/pluginutils/-/pluginutils-1.1.2.tgz
+npm	@tauri-apps/api	2.13.0	Apache-2.0 OR MIT	https://registry.npmjs.org/@tauri-apps/api/-/api-2.13.0.tgz
+npm	@tauri-apps/cli	2.13.1	Apache-2.0 OR MIT	https://registry.npmjs.org/@tauri-apps/cli/-/cli-2.13.1.tgz
+npm	@tauri-apps/cli-darwin-arm64	2.13.1	Apache-2.0 OR MIT	https://registry.npmjs.org/@tauri-apps/cli-darwin-arm64/-/cli-darwin-arm64-2.13.1.tgz
+npm	@tauri-apps/cli-darwin-x64	2.13.1	Apache-2.0 OR MIT	https://registry.npmjs.org/@tauri-apps/cli-darwin-x64/-/cli-darwin-x64-2.13.1.tgz
+npm	@tauri-apps/cli-linux-arm-gnueabihf	2.13.1	Apache-2.0 OR MIT	https://registry.npmjs.org/@tauri-apps/cli-linux-arm-gnueabihf/-/cli-linux-arm-gnueabihf-2.13.1.tgz
+npm	@tauri-apps/cli-linux-arm64-gnu	2.13.1	Apache-2.0 OR MIT	https://registry.npmjs.org/@tauri-apps/cli-linux-arm64-gnu/-/cli-linux-arm64-gnu-2.13.1.tgz
+npm	@tauri-apps/cli-linux-arm64-musl	2.13.1	Apache-2.0 OR MIT	https://registry.npmjs.org/@tauri-apps/cli-linux-arm64-musl/-/cli-linux-arm64-musl-2.13.1.tgz
+npm	@tauri-apps/cli-linux-riscv64-gnu	2.13.1	Apache-2.0 OR MIT	https://registry.npmjs.org/@tauri-apps/cli-linux-riscv64-gnu/-/cli-linux-riscv64-gnu-2.13.1.tgz
+npm	@tauri-apps/cli-linux-x64-gnu	2.13.1	Apache-2.0 OR MIT	https://registry.npmjs.org/@tauri-apps/cli-linux-x64-gnu/-/cli-linux-x64-gnu-2.13.1.tgz
+npm	@tauri-apps/cli-linux-x64-musl	2.13.1	Apache-2.0 OR MIT	https://registry.npmjs.org/@tauri-apps/cli-linux-x64-musl/-/cli-linux-x64-musl-2.13.1.tgz
+npm	@tauri-apps/cli-win32-arm64-msvc	2.13.1	Apache-2.0 OR MIT	https://registry.npmjs.org/@tauri-apps/cli-win32-arm64-msvc/-/cli-win32-arm64-msvc-2.13.1.tgz
+npm	@tauri-apps/cli-win32-ia32-msvc	2.13.1	Apache-2.0 OR MIT	https://registry.npmjs.org/@tauri-apps/cli-win32-ia32-msvc/-/cli-win32-ia32-msvc-2.13.1.tgz
+npm	@tauri-apps/cli-win32-x64-msvc	2.13.1	Apache-2.0 OR MIT	https://registry.npmjs.org/@tauri-apps/cli-win32-x64-msvc/-/cli-win32-x64-msvc-2.13.1.tgz
+npm	@testing-library/dom	10.4.2	MIT	https://registry.npmjs.org/@testing-library/dom/-/dom-10.4.2.tgz
+npm	@testing-library/react	16.3.3	MIT	https://registry.npmjs.org/@testing-library/react/-/react-16.3.3.tgz
+npm	@types/aria-query	5.0.4	MIT	https://registry.npmjs.org/@types/aria-query/-/aria-query-5.0.4.tgz
+npm	@types/chai	5.2.3	MIT	https://registry.npmjs.org/@types/chai/-/chai-5.2.3.tgz
+npm	@types/deep-eql	4.0.2	MIT	https://registry.npmjs.org/@types/deep-eql/-/deep-eql-4.0.2.tgz
+npm	@types/estree	1.0.11	MIT	https://registry.npmjs.org/@types/estree/-/estree-1.0.11.tgz
+npm	@types/react	19.3.4	MIT	https://registry.npmjs.org/@types/react/-/react-19.3.4.tgz
+npm	@types/react-dom	19.3.0	MIT	https://registry.npmjs.org/@types/react-dom/-/react-dom-19.3.0.tgz
+npm	@typescript/typescript-aix-ppc64	7.1.2	Apache-2.0	https://registry.npmjs.org/@typescript/typescript-aix-ppc64/-/typescript-aix-ppc64-7.1.2.tgz
+npm	@typescript/typescript-android-arm64	7.1.2	Apache-2.0	https://registry.npmjs.org/@typescript/typescript-android-arm64/-/typescript-android-arm64-7.1.2.tgz
+npm	@typescript/typescript-darwin-arm64	7.1.2	Apache-2.0	https://registry.npmjs.org/@typescript/typescript-darwin-arm64/-/typescript-darwin-arm64-7.1.2.tgz
+npm	@typescript/typescript-darwin-x64	7.1.2	Apache-2.0	https://registry.npmjs.org/@typescript/typescript-darwin-x64/-/typescript-darwin-x64-7.1.2.tgz
+npm	@typescript/typescript-freebsd-arm64	7.1.2	Apache-2.0	https://registry.npmjs.org/@typescript/typescript-freebsd-arm64/-/typescript-freebsd-arm64-7.1.2.tgz
+npm	@typescript/typescript-freebsd-x64	7.1.2	Apache-2.0	https://registry.npmjs.org/@typescript/typescript-freebsd-x64/-/typescript-freebsd-x64-7.1.2.tgz
+npm	@typescript/typescript-linux-arm	7.1.2	Apache-2.0	https://registry.npmjs.org/@typescript/typescript-linux-arm/-/typescript-linux-arm-7.1.2.tgz
+npm	@typescript/typescript-linux-arm64	7.1.2	Apache-2.0	https://registry.npmjs.org/@typescript/typescript-linux-arm64/-/typescript-linux-arm64-7.1.2.tgz
+npm	@typescript/typescript-linux-loong64	7.1.2	Apache-2.0	https://registry.npmjs.org/@typescript/typescript-linux-loong64/-/typescript-linux-loong64-7.1.2.tgz
+npm	@typescript/typescript-linux-mips64el	7.1.2	Apache-2.0	https://registry.npmjs.org/@typescript/typescript-linux-mips64el/-/typescript-linux-mips64el-7.1.2.tgz
+npm	@typescript/typescript-linux-ppc64	7.1.2	Apache-2.0	https://registry.npmjs.org/@typescript/typescript-linux-ppc64/-/typescript-linux-ppc64-7.1.2.tgz
+npm	@typescript/typescript-linux-riscv64	7.1.2	Apache-2.0	https://registry.npmjs.org/@typescript/typescript-linux-riscv64/-/typescript-linux-riscv64-7.1.2.tgz
+npm	@typescript/typescript-linux-s390x	7.1.2	Apache-2.0	https://registry.npmjs.org/@typescript/typescript-linux-s390x/-/typescript-linux-s390x-7.1.2.tgz
+npm	@typescript/typescript-linux-x64	7.1.2	Apache-2.0	https://registry.npmjs.org/@typescript/typescript-linux-x64/-/typescript-linux-x64-7.1.2.tgz
+npm	@typescript/typescript-netbsd-arm64	7.1.2	Apache-2.0	https://registry.npmjs.org/@typescript/typescript-netbsd-arm64/-/typescript-netbsd-arm64-7.1.2.tgz
+npm	@typescript/typescript-netbsd-x64	7.1.2	Apache-2.0	https://registry.npmjs.org/@typescript/typescript-netbsd-x64/-/typescript-netbsd-x64-7.1.2.tgz
+npm	@typescript/typescript-openbsd-arm64	7.1.2	Apache-2.0	https://registry.npmjs.org/@typescript/typescript-openbsd-arm64/-/typescript-openbsd-arm64-7.1.2.tgz
+npm	@typescript/typescript-openbsd-x64	7.1.2	Apache-2.0	https://registry.npmjs.org/@typescript/typescript-openbsd-x64/-/typescript-openbsd-x64-7.1.2.tgz
+npm	@typescript/typescript-sunos-x64	7.1.2	Apache-2.0	https://registry.npmjs.org/@typescript/typescript-sunos-x64/-/typescript-sunos-x64-7.1.2.tgz
+npm	@typescript/typescript-win32-arm64	7.1.2	Apache-2.0	https://registry.npmjs.org/@typescript/typescript-win32-arm64/-/typescript-win32-arm64-7.1.2.tgz
+npm	@typescript/typescript-win32-x64	7.1.2	Apache-2.0	https://registry.npmjs.org/@typescript/typescript-win32-x64/-/typescript-win32-x64-7.1.2.tgz
+npm	@vitest/mocker	5.1.2	MIT	https://registry.npmjs.org/@vitest/mocker/-/mocker-5.1.2.tgz
+npm	@vitest/spy	5.1.2	MIT	https://registry.npmjs.org/@vitest/spy/-/spy-5.1.2.tgz
+npm	ansi-regex	5.0.1	MIT	https://registry.npmjs.org/ansi-regex/-/ansi-regex-5.0.1.tgz
+npm	ansi-styles	5.2.0	MIT	https://registry.npmjs.org/ansi-styles/-/ansi-styles-5.2.0.tgz
+npm	aria-query	5.3.0	Apache-2.0	https://registry.npmjs.org/aria-query/-/aria-query-5.3.0.tgz
+npm	assertion-error	2.0.1	MIT	https://registry.npmjs.org/assertion-error/-/assertion-error-2.0.1.tgz
+npm	bcp-47	3.0.1	MIT	https://registry.npmjs.org/bcp-47/-/bcp-47-3.0.1.tgz
+npm	bcp-47-match	3.0.0	MIT	https://registry.npmjs.org/bcp-47-match/-/bcp-47-match-3.0.0.tgz
+npm	chai	6.3.0	MIT	https://registry.npmjs.org/chai/-/chai-6.3.0.tgz
+npm	character-entities	2.0.2	MIT	https://registry.npmjs.org/character-entities/-/character-entities-2.0.2.tgz
+npm	csstype	3.2.4	MIT	https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz
+npm	data-urls	8.0.0	MIT	https://registry.npmjs.org/data-urls/-/data-urls-8.0.0.tgz
+npm	decimal.js	10.6.0	MIT	https://registry.npmjs.org/decimal.js/-/decimal.js-10.6.0.tgz
+npm	dequal	2.0.3	MIT	https://registry.npmjs.org/dequal/-/dequal-2.0.3.tgz
+npm	detect-libc	2.1.2	Apache-2.0	https://registry.npmjs.org/detect-libc/-/detect-libc-2.1.2.tgz
+npm	dom-accessibility-api	0.5.16	MIT	https://registry.npmjs.org/dom-accessibility-api/-/dom-accessibility-api-0.5.16.tgz
+npm	entities	9.0.0	BSD-2-Clause	https://registry.npmjs.org/entities/-/entities-9.0.0.tgz
+npm	es-module-lexer	2.3.2	MIT	https://registry.npmjs.org/es-module-lexer/-/es-module-lexer-2.3.2.tgz
+npm	estree-walker	3.0.3	MIT	https://registry.npmjs.org/estree-walker/-/estree-walker-3.0.3.tgz
+npm	expect-type	1.4.0	Apache-2.0	https://registry.npmjs.org/expect-type/-/expect-type-1.4.0.tgz
+npm	fdir	6.5.0	MIT	https://registry.npmjs.org/fdir/-/fdir-6.5.0.tgz
+npm	fsevents	2.3.3	MIT	https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz
+npm	html-encoding-sniffer	7.0.0	MIT	https://registry.npmjs.org/html-encoding-sniffer/-/html-encoding-sniffer-7.0.0.tgz
+npm	is-alphabetical	2.0.1	MIT	https://registry.npmjs.org/is-alphabetical/-/is-alphabetical-2.0.1.tgz
+npm	is-alphanumerical	2.0.1	MIT	https://registry.npmjs.org/is-alphanumerical/-/is-alphanumerical-2.0.1.tgz
+npm	is-decimal	2.0.1	MIT	https://registry.npmjs.org/is-decimal/-/is-decimal-2.0.1.tgz
+npm	is-potential-custom-element-name	1.0.1	MIT	https://registry.npmjs.org/is-potential-custom-element-name/-/is-potential-custom-element-name-1.0.1.tgz
+npm	js-tokens	4.0.0	MIT	https://registry.npmjs.org/js-tokens/-/js-tokens-4.0.0.tgz
+npm	jsdom	31.3.0	MIT	https://registry.npmjs.org/jsdom/-/jsdom-31.3.0.tgz
+npm	lightningcss	1.33.0	MPL-2.0	https://registry.npmjs.org/lightningcss/-/lightningcss-1.33.0.tgz
+npm	lightningcss-android-arm64	1.33.0	MPL-2.0	https://registry.npmjs.org/lightningcss-android-arm64/-/lightningcss-android-arm64-1.33.0.tgz
+npm	lightningcss-darwin-arm64	1.33.0	MPL-2.0	https://registry.npmjs.org/lightningcss-darwin-arm64/-/lightningcss-darwin-arm64-1.33.0.tgz
+npm	lightningcss-darwin-x64	1.33.0	MPL-2.0	https://registry.npmjs.org/lightningcss-darwin-x64/-/lightningcss-darwin-x64-1.33.0.tgz
+npm	lightningcss-freebsd-x64	1.33.0	MPL-2.0	https://registry.npmjs.org/lightningcss-freebsd-x64/-/lightningcss-freebsd-x64-1.33.0.tgz
+npm	lightningcss-linux-arm-gnueabihf	1.33.0	MPL-2.0	https://registry.npmjs.org/lightningcss-linux-arm-gnueabihf/-/lightningcss-linux-arm-gnueabihf-1.33.0.tgz
+npm	lightningcss-linux-arm64-gnu	1.33.0	MPL-2.0	https://registry.npmjs.org/lightningcss-linux-arm64-gnu/-/lightningcss-linux-arm64-gnu-1.33.0.tgz
+npm	lightningcss-linux-arm64-musl	1.33.0	MPL-2.0	https://registry.npmjs.org/lightningcss-linux-arm64-musl/-/lightningcss-linux-arm64-musl-1.33.0.tgz
+npm	lightningcss-linux-x64-gnu	1.33.0	MPL-2.0	https://registry.npmjs.org/lightningcss-linux-x64-gnu/-/lightningcss-linux-x64-gnu-1.33.0.tgz
+npm	lightningcss-linux-x64-musl	1.33.0	MPL-2.0	https://registry.npmjs.org/lightningcss-linux-x64-musl/-/lightningcss-linux-x64-musl-1.33.0.tgz
+npm	lightningcss-win32-arm64-msvc	1.33.0	MPL-2.0	https://registry.npmjs.org/lightningcss-win32-arm64-msvc/-/lightningcss-win32-arm64-msvc-1.33.0.tgz
+npm	lightningcss-win32-x64-msvc	1.33.0	MPL-2.0	https://registry.npmjs.org/lightningcss-win32-x64-msvc/-/lightningcss-win32-x64-msvc-1.33.0.tgz
+npm	lru-cache	11.6.4	BlueOak-1.0.0	https://registry.npmjs.org/lru-cache/-/lru-cache-11.6.4.tgz
+npm	lucide-react	1.94.0	ISC	https://registry.npmjs.org/lucide-react/-/lucide-react-1.94.0.tgz
+npm	lz-string	1.5.0	MIT	https://registry.npmjs.org/lz-string/-/lz-string-1.5.0.tgz
+npm	magic-string	1.5.1	MIT	https://registry.npmjs.org/magic-string/-/magic-string-1.5.1.tgz
+npm	nanoid	3.3.20	MIT	https://registry.npmjs.org/nanoid/-/nanoid-3.3.20.tgz
+npm	napi-windows-process-start-time	0.1.0	MIT	https://registry.npmjs.org/napi-windows-process-start-time/-/napi-windows-process-start-time-0.1.0.tgz
+npm	obug	3.0.0	MIT	https://registry.npmjs.org/obug/-/obug-3.0.0.tgz
+npm	parse5	8.1.1	MIT	https://registry.npmjs.org/parse5/-/parse5-8.1.1.tgz
+npm	parse5-parser-stream	8.1.1	MIT	https://registry.npmjs.org/parse5-parser-stream/-/parse5-parser-stream-8.1.1.tgz
+npm	picocolors	1.1.1	ISC	https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz
+npm	picomatch	4.0.7	MIT	https://registry.npmjs.org/picomatch/-/picomatch-4.0.7.tgz
+npm	postcss	8.5.35	MIT	https://registry.npmjs.org/postcss/-/postcss-8.5.35.tgz
+npm	pretty-format	27.5.1	MIT	https://registry.npmjs.org/pretty-format/-/pretty-format-27.5.1.tgz
+npm	punycode	2.3.1	MIT	https://registry.npmjs.org/punycode/-/punycode-2.3.1.tgz
+npm	react	19.3.1	MIT	https://registry.npmjs.org/react/-/react-19.3.1.tgz
+npm	react-dom	19.3.1	MIT	https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz
+npm	react-is	17.0.2	MIT	https://registry.npmjs.org/react-is/-/react-is-17.0.2.tgz
+npm	rolldown	1.5.1	MIT	https://registry.npmjs.org/rolldown/-/rolldown-1.5.1.tgz
+npm	saxes	6.0.0	ISC	https://registry.npmjs.org/saxes/-/saxes-6.0.0.tgz
+npm	scheduler	0.28.0	MIT	https://registry.npmjs.org/scheduler/-/scheduler-0.28.0.tgz
+npm	source-map-js	1.3.0	BSD-3-Clause	https://registry.npmjs.org/source-map-js/-/source-map-js-1.3.0.tgz
+npm	std-env	4.3.0	MIT	https://registry.npmjs.org/std-env/-/std-env-4.3.0.tgz
+npm	tinybench	6.2.5	MIT	https://registry.npmjs.org/tinybench/-/tinybench-6.2.5.tgz
+npm	tinyexec	1.6.0	MIT	https://registry.npmjs.org/tinyexec/-/tinyexec-1.6.0.tgz
+npm	tinyglobby	0.2.17	MIT	https://registry.npmjs.org/tinyglobby/-/tinyglobby-0.2.17.tgz
+npm	tldts	7.6.10	MIT	https://registry.npmjs.org/tldts/-/tldts-7.6.10.tgz
+npm	tldts-core	7.6.10	MIT	https://registry.npmjs.org/tldts-core/-/tldts-core-7.6.10.tgz
+npm	tough-cookie	6.1.1	BSD-3-Clause	https://registry.npmjs.org/tough-cookie/-/tough-cookie-6.1.1.tgz
+npm	tr46	7.0.0	MIT	https://registry.npmjs.org/tr46/-/tr46-7.0.0.tgz
+npm	typescript	7.1.2	Apache-2.0	https://registry.npmjs.org/typescript/-/typescript-7.1.2.tgz
+npm	undici	8.14.1	MIT	https://registry.npmjs.org/undici/-/undici-8.14.1.tgz
+npm	vite	8.4.4	MIT	https://registry.npmjs.org/vite/-/vite-8.4.4.tgz
+npm	vitest	5.1.2	MIT	https://registry.npmjs.org/vitest/-/vitest-5.1.2.tgz
+npm	w3c-xmlserializer	6.0.0	MIT	https://registry.npmjs.org/w3c-xmlserializer/-/w3c-xmlserializer-6.0.0.tgz
+npm	webidl-conversions	8.0.1	BSD-2-Clause	https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-8.0.1.tgz
+npm	whatwg-mimetype	5.0.0	MIT	https://registry.npmjs.org/whatwg-mimetype/-/whatwg-mimetype-5.0.0.tgz
+npm	whatwg-url	17.3.2	MIT	https://registry.npmjs.org/whatwg-url/-/whatwg-url-17.3.2.tgz
+npm	why-is-node-running	3.2.1	MIT	https://registry.npmjs.org/why-is-node-running/-/why-is-node-running-3.2.1.tgz
+npm	xml-name-validator	5.0.0	Apache-2.0	https://registry.npmjs.org/xml-name-validator/-/xml-name-validator-5.0.0.tgz
+npm	xmlchars	2.2.0	MIT	https://registry.npmjs.org/xmlchars/-/xmlchars-2.2.0.tgz

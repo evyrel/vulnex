@@ -1,4 +1,4 @@
-name: Desktop checks
+name: desktop checks
 on: [push, pull_request]
 permissions:
   contents: read
@@ -22,6 +22,8 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - if: runner.os == 'Linux'
+        run: python3 tools/licenses.py --check
       - run: cargo fmt --check
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo test --workspace --locked

@@ -1,3 +1,30 @@
+third-party components
+
+This repository distributes the VULNEX sources, original vector marks,
+derived launcher icons, screenshots and the advisory projection described
+below. The Apache-2.0 grant applies to original code. No typeface files are
+bundled. The desktop uses system fonts. Interface icons come from Lucide
+and include Feather-derived designs under the notices below.
+
+See docs/dependencies.tsv for the locked Cargo and npm component versions,
+declared license expressions and source archives, including optional
+platforms and build tools. Preserve the individual terms when redistributing
+any of those components. See docs/licensing.md for distribution scope.
+
+advisory data
+
+RustSec Advisory Database contributors, CC0-1.0
+https://github.com/RustSec/advisory-db
+https://creativecommons.org/publicdomain/zero/1.0/
+RUSTSEC-2024-0421, RUSTSEC-2022-0013, RUSTSEC-2020-0071
+Selected facts normalized from OSV. See docs/advisories.md for record URLs.
+
+frontend notices
+
+React, React DOM and Scheduler share the Meta MIT terms reproduced below.
+Lucide React includes ISC and MIT notices. The Tauri JavaScript API is
+used under its MIT option.
+
 MIT License
 
 Copyright (c) Meta Platforms, Inc. and affiliates.
