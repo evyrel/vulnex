@@ -27,3 +27,9 @@ Moved jsdom initialization out of the worker handshake and added component clean
 The previous scope description above applies to d1326d0. Current builds add four syntax checks, category selection, manifest parsing, per-lockfile graph summaries and limited offline matching. Dependency coverage is always partial. See rule-coverage.md and advisories.md for exact boundaries.
 
 Biome and the production frontend build passed, with the existing Lucide directive warnings. Vitest passed three consecutive local runs on the project volume. An invalid SemVer test string was corrected to exercise the prerelease exclusion. Native UI and the final test matrix are being checked separately.
+
+## Native asset check
+
+[CI for 311acf0](https://github.com/evyrel/vulnex/actions/runs/50704634911) passed on all four runners. Eight local Rust checks passed in the quality crate. The new renderer test exercises an empty profile, dependency-only scope, partial coverage and advisory details. Both component tests passed together.
+
+The first WebKit snapshot exposed missing brand images because the bundled SVG data URLs were outside the image policy. Vite now emits local image files. The first instrumented picker attempt terminated before confirmation and requires a repeat.

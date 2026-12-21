@@ -42,3 +42,75 @@ it("persists onboarding and reviews a chosen snapshot through IPC", async () => 
 	click("Русский");
 	expect(screen.getByText("Оформление")).toBeTruthy();
 });
+
+it("keeps categories independent and displays partial Cargo scope", async () => {
+	localStorage.clear();
+	localStorage.lang = "en";
+	localStorage.ready = "1";
+	vi.mocked(invoke).mockReset();
+	render(<App />);
+	const click = (label: string) => fireEvent.click(screen.getByText(label));
+	const profile = {
+		security: false,
+		architecture: false,
+		quality: false,
+		dependencies: true,
+	};
+	const snapshot = {
+		project: "abcd",
+		files: 3,
+		cargoFiles: 2,
+		status: "ready",
+		findings: [],
+		invalid: 0,
+		skipped: 0,
+	};
+	vi.mocked(invoke)
+		.mockResolvedValueOnce(snapshot)
+		.mockResolvedValueOnce({
+			...snapshot,
+			files: 2,
+			profile,
+			status: "partial",
+			parsed: 2,
+			cargo: {
+				manifests: 1,
+				declarations: 1,
+				locks: 1,
+				checked: 1,
+				unsupported: 1,
+				matches: [
+					{
+						id: "RUSTSEC-2024-0421",
+						package: "idna",
+						version: "0.5.0",
+						fixed: "1.0.0",
+						modified: "2025-10-28",
+					},
+				],
+			},
+		});
+	click("Add your project here");
+	click("Folder");
+	await screen.findByText(/#abcd/);
+	for (const name of ["Security", "Architecture", "Quality", "Dependencies"]) {
+		click(name);
+	}
+	expect(
+		screen
+			.getByRole("button", { name: "Start audit" })
+			.hasAttribute("disabled"),
+	).toBe(true);
+	click("Dependencies");
+	click("Start audit");
+	await screen.findByText("Open report");
+	expect(invoke).toHaveBeenLastCalledWith(
+		"job",
+		expect.objectContaining({ action: "run", profile }),
+	);
+	click("Open report");
+	expect(await screen.findByText("Partial review")).toBeTruthy();
+	fireEvent.click(await screen.findByText(/RUSTSEC-2024-0421/));
+	expect(screen.getByText(/Fixed boundary/)).toBeTruthy();
+	expect(screen.queryByText(/Max fan-out/)).toBeNull();
+});
