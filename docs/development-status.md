@@ -1,17 +1,19 @@
 # Development status
 
-Bootstrap on macOS 15.8.4 Intel. Onboarding, RU/EN settings, system/light/dark themes, local icons, navigation shell and CI configuration. TypeScript and Vite production build passed, Biome reported CSS selector ordering warnings. Native compilation pending. Home and History content follow in the local Rust milestone. No installers or verified screenshots.
+## Verified code revision d1326d0
 
-## Rust quality library
+[Desktop checks](https://github.com/evyrel/vulnex/actions/runs/50700952840) passed on Windows 2025, Ubuntu 24.04, macOS 15 and macOS 15 Intel. Jobs run frontend lint, a component test with mocked IPC, production build, Rust formatting, strict Clippy, workspace tests and native compilation. These are build and test results only. No installer or full native interaction tests yet.
 
-Three tests passed with cargo test -p quality --locked on Intel macOS. Covered positive and negative inputs, masking, moved lines, syntax errors, binary and oversized files, excluded vendor content, cancellation, symlinks and snapshot isolation. Desktop integration pending.
+Local checks on macOS 15.8.4 Intel with Rust 1.100.1 and Node 24.24.0 included four passing Rust tests, Biome, typecheck, Vite production build and a native debug build. CoreGraphics confirmed a visible 1120 × 760 window in the initial smoke launch before the final report selection fix. Screen recording access was unavailable. See [development notes](development.md) for capture steps. Vitest workers timed out intermittently on this Mac, including on the last local retry. The revised test passed on all four CI runners. Vite warned about Lucide module directives. Clippy was verified in CI, and the redundant local run was stopped.
 
-## Desktop integration
+One unoptimized synthetic run on this Mac took 1.313 seconds to load and measure 200 files containing 20,000 lines. The test executable peaked at 4,333,568 bytes RSS according to /usr/bin/time -l. This measures repeated simple functions without a webview or database. It does not predict performance on a real workspace.
 
-Added native folder selection, background jobs, cancellation, file counters, report details, settings and SQLite history. Frontend production compilation passed after correcting the type for byte offsets. Added a mocked IPC component test and storage test. Verification in progress. macOS screen recording permission is unavailable. See development.md for capture steps.
+## Available
 
-Remaining gaps include native end-to-end testing, archive and remote inputs, watcher, drag and drop, snapshot comparison, additional languages and categories, source navigation, packaging, licensing and release verification. Treat local input as experimental.
+Bilingual onboarding, system/light/dark themes, local folder snapshots, background Rust quality review with cancellation, two syntax-based measurements, partial results, masked details, search, sorting, configurable line threshold and SQLite history. See [coverage](rule-coverage.md) and [privacy](privacy.md).
 
-## Native launch and report selection
+## Next checks and limits
 
-The workspace built on macOS 15.8.4 Intel with Rust 1.100.1 and Node 24.24.0. A smoke launch created a visible 1120 × 760 window, verified by process ID through CoreGraphics. No screenshot or full native interaction test. Production Vite build passed with two Lucide module directive warnings. Biome lint passed. A clean copy passed the component test after worker timeouts on the project volume. Intel CI intermittently failed to find the report details. Separated navigation resets from job completion and made the test wait for the details view.
+Exercise native picker, cancellation, report selection, persistence across restarts and resize with a synthetic project on each OS. Verify platform icons, screen reader behavior and packaging. Review concurrent filesystem changes and Windows reparse points before accepting hostile inputs. The application is experimental.
+
+No ZIP, GitHub input, drag and drop, watcher, history comparison, source viewer, other languages or other audit categories. No screenshots, installers, signed builds or releases. License and public visibility remain pending owner decisions.
