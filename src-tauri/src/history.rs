@@ -11,7 +11,7 @@ pub(super) fn db(app: &AppHandle) -> Result<Connection> {
     migrate(&db)?;
     Ok(db)
 }
-fn migrate(db: &Connection) -> Result<()> {
+pub(super) fn migrate(db: &Connection) -> Result<()> {
     let v: i64 = db
         .query_row("PRAGMA user_version", [], |r| r.get(0))
         .map_err(|_| "storage")?;

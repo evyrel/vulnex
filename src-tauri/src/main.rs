@@ -17,7 +17,18 @@ struct Work {
     storage: Mutex<()>,
 }
 type Result<T> = std::result::Result<T, &'static str>;
+mod analytics;
 mod history;
+#[tauri::command]
+async fn analytics(app: AppHandle) -> Result<Vec<serde_json::Value>> {
+    let state = app.state::<Arc<Work>>().inner().clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        let _lock = state.storage.lock().map_err(|_| "storage")?;
+        analytics::summaries(&db(&app)?)
+    })
+    .await
+    .map_err(|_| "storage")?
+}
 use history::{db, save};
 
 #[tauri::command]
@@ -111,7 +122,7 @@ fn main() -> tauri::Result<()> {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .manage(Arc::new(Work::default()))
-        .invoke_handler(tauri::generate_handler![job, cancel, history])
+        .invoke_handler(tauri::generate_handler![job, cancel, history, analytics])
         .on_window_event(|win, event| {
             if matches!(event, tauri::WindowEvent::Destroyed) {
                 win.state::<Arc<Work>>()

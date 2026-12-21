@@ -47,23 +47,35 @@ static void runStep(void) {
             static NSUInteger polls;
             if (++polls % 5 != 0) {later(^{ runStep(); });return;}
             fprintf(stderr,"Confirming synthetic directory\n");
-            [panel performSelector:@selector(ok:) withObject:nil afterDelay:0.1 inModes:@[NSDefaultRunLoopMode,NSModalPanelRunLoopMode]];
+            if (polls % 10 == 0) {
+                NSEvent *enter = [NSEvent keyEventWithType:NSEventTypeKeyDown location:NSZeroPoint modifierFlags:0 timestamp:NSProcessInfo.processInfo.systemUptime windowNumber:panel.windowNumber context:nil characters:@"\r" charactersIgnoringModifiers:@"\r" isARepeat:NO keyCode:36];
+                [panel sendEvent:enter];
+            } else {
+                [panel performSelector:@selector(ok:) withObject:nil afterDelay:0.1 inModes:@[NSDefaultRunLoopMode,NSModalPanelRunLoopMode]];
+            }
             if (step == 6) advance(); else later(^{runStep();});
             return;
         }
         if (window.visible && !web) web=findWebView(window.contentView);
     }
     if (!web || step==6) {later(^{runStep();});return;}
-    NSDictionary *shots=@{@2:@"welcome.png",@4:@"home.png",@11:@"report.png",@13:@"history.png",@16:@"light.png"};
+    NSDictionary *shots=@{@2:@"welcome.png",@4:@"home.png",@8:@"audit.png",@11:@"dark-theme.png",@15:@"report.png",@18:@"history.png",@21:@"analytics.png",@23:@"settings.png",@25:@"light-theme.png"};
     if (shots[@(step)]) {capture(web,shots[@(step)]);return;}
+    if (step==26) {
+        [web.window setContentSize:NSMakeSize(780,600)];
+        advance();
+        return;
+    }
     NSArray *actions=@[
         @"click('English')", @"click('Dark')", @"", @"click('Continue')", @"",
-        @"click('Add your project here') && true", @"", @"has('Open report') || click('Start audit',true)", @"click('Open report')",
+        @"click('Add your project here')", @"", @"document.querySelector('.home .primary:enabled')", @"",
+        @"click('Start audit',true)", @"has('Open report')", @"", @"click('Open report')",
         @"has('RUSTSEC-2024-0421') && has('Edges') && click('Discarded parse result',true)",
         @"has('RS-PARSE-DISCARD@1') && document.querySelector('details summary')?.click()===undefined", @"",
-        @"click('History')", @"", @"has('Open report') && click('Settings')", @"click('Light')", @"",
-        @"click('History')", @"click('Open report')", @"has('RUSTSEC-2024-0421') && click('Settings')",
-        @"click('Clear history')", @"click('Delete')", @"click('History')", @"has('No saved reports')"
+        @"click('History')", @"has('Open report')", @"", @"click('Analytics')", @"has('Files with findings')", @"",
+        @"click('Settings')", @"", @"click('Light')", @"", @"",
+        @"innerWidth < 890 && click('History')", @"click('Open report')", @"has('RUSTSEC-2024-0421') && click('Settings')",
+        @"click('Clear history')", @"click('Delete')", @"click('History')", @"has('No saved reports') && !document.querySelector('[role=alert]')"
     ];
     if(step==actions.count){fprintf(stderr,"PASS native review and history\n");exit(0);}
     NSString *expr=[NSString stringWithFormat:@"(()=>{const has=t=>document.body.innerText.includes(t);const click=(t,prefix=false)=>{const b=[...document.querySelectorAll('button:enabled')].find(b=>prefix?b.textContent.trim().startsWith(t):b.textContent.trim()===t);if(!b)return false;setTimeout(()=>b.click(),0);return true};return Boolean(%@)})()",actions[step]];

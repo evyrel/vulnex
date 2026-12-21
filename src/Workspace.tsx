@@ -1,7 +1,14 @@
+import { Analytics } from "./analytics";
 import { useState, useEffect, type ReactNode } from "react";
 import { Channel, invoke } from "@tauri-apps/api/core";
 import { FolderPlus, FolderOpen, ArrowRight, ChevronLeft } from "lucide-react";
 type Finding = {
+	occurrence_id?: string;
+	evidence?: {
+		category: "quality" | "architecture" | "security";
+		severity: "low" | "info";
+		basis: "syntax_count" | "local_flow" | "manual_review";
+	};
 	start: number;
 	rule: string;
 	file: string;
@@ -19,6 +26,7 @@ const categories = [
 ] as const;
 type Profile = Record<(typeof categories)[number], boolean>;
 type CargoSummary = {
+	catalog?: { as_of: string; count: number; complete: boolean };
 	manifests: number;
 	declarations: number;
 	locks: number;
@@ -30,6 +38,8 @@ type CargoSummary = {
 	checked: number;
 	unsupported: number;
 	matches: {
+		occurrence_id?: string;
+		lock_id?: string;
 		id: string;
 		package: string;
 		version: string;
@@ -38,6 +48,8 @@ type CargoSummary = {
 	}[];
 };
 type Report = {
+	ignored_files?: number;
+	parsed_languages?: Record<string, number>;
 	totalFiles?: number;
 	saveError?: string;
 	reasons?: string[];
@@ -82,11 +94,11 @@ export function Workspace({
 		quality: true,
 		dependencies: true,
 	});
-	const [snapshot, setSnapshot] = useState({ rust: 0, cargo: 0 });
+	const [snapshot, setSnapshot] = useState({ sources: 0, cargo: 0 });
 	const selected = categories.some((key) => profile[key]);
 	const scope =
 		(profile.quality || profile.security || profile.architecture
-			? snapshot.rust
+			? snapshot.sources
 			: 0) +
 		(profile.dependencies || profile.architecture ? snapshot.cargo : 0);
 	const labels = [
@@ -151,7 +163,10 @@ export function Workspace({
 			}
 			if (data && (action === "pick" || data.totalFiles !== undefined)) {
 				const cargo = data.cargoFiles ?? 0;
-				setSnapshot({ rust: (data.totalFiles ?? data.files) - cargo, cargo });
+				setSnapshot({
+					sources: (data.totalFiles ?? data.files) - cargo,
+					cargo,
+				});
 			}
 			setProject(data ?? undefined);
 		} catch (e) {
@@ -187,6 +202,24 @@ export function Workspace({
 			"Операция не удалась. Проверьте доступ к папке.",
 			"Operation failed. Check folder access.",
 		);
+	const reasons: Record<string, string> = {
+		unsupported_profile: l(
+			"Проверки архитектуры и безопасности исходников доступны только для Rust",
+			"Source architecture and security checks cover Rust only",
+		),
+		missing_lock: l("Нет Cargo.lock", "Missing Cargo.lock"),
+		catalog_error: l("Ошибка каталога", "Catalog unavailable"),
+		unsupported_packages: l(
+			"Есть пакеты вне покрытия",
+			"Some packages outside coverage",
+		),
+		unresolved: l("Есть неразрешённые связи", "Unresolved edges"),
+		changed: l("Файл изменился при чтении", "File changed during read"),
+		deadline: l("Истекло время", "Time budget reached"),
+		finding_limit: l("Лимит замечаний", "Finding limit"),
+		index_limit: l("Лимит индекса", "Index limit"),
+		analysis_limit: l("Лимит анализа", "Analysis limit"),
+	};
 	function summary(r: Report) {
 		return (
 			<div>
@@ -196,14 +229,19 @@ export function Workspace({
 					{l("Замечания", "Findings")}{" "}
 					{r.findings.length + (r.cargo?.matches.length ?? 0)}
 				</p>
-				{r.profile?.dependencies && (
+				{r.profile?.dependencies && r.cargo?.catalog && (
 					<p>
-						{l(
-							"База неполная · 3 записи RustSec · 21.12.2026",
-							"Limited database · 3 RustSec entries · 2026-12-21",
-						)}
+						{r.cargo.catalog.complete
+							? "RustSec"
+							: l("Неполная база RustSec", "Limited RustSec catalog")}{" "}
+						· {r.cargo.catalog.count} · {r.cargo.catalog.as_of}
 					</p>
 				)}
+				{r.reasons
+					?.filter((k) => reasons[k])
+					.map((k) => (
+						<p key={k}>{reasons[k]}</p>
+					))}
 				{(r.skipped + r.invalid > 0 || r.limited) && (
 					<p>
 						{l("Пропуски", "Skipped")} {r.skipped} ·{" "}
@@ -245,8 +283,24 @@ export function Workspace({
 					</button>
 					<article className="report">
 						{summary(current)}
+						{current.inventory && (
+							<p>
+								{Object.entries(current.inventory)
+									.map(
+										([name, count]) =>
+											name +
+											" · " +
+											(current.parsed_languages?.[name] ?? 0) +
+											"/" +
+											count,
+									)
+									.join(" ")}
+								 {l("Другие файлы", "Other files")} ·{" "}
+								{current.ignored_files ?? 0}
+							</p>
+						)}
 						<p>
-							#{current.project} ·{" "}
+							#<span data-private>{current.project}</span> ·{" "}
 							{categories
 								.map((k, i) => (current.profile?.[k] ? labels[i] : null))
 								.filter(Boolean)
@@ -269,6 +323,8 @@ export function Workspace({
 					</article>
 				</>
 			) : page === 2 ? (
+				!busy && <Analytics project={project?.project} ru={ru} />
+			) : page === 3 ? (
 				<>
 					{preferences}
 					<h2>{l("Максимальная длина функции", "Maximum function length")}</h2>
@@ -326,7 +382,7 @@ export function Workspace({
 						<article key={id}>
 							<p>
 								{new Date(time * 1000).toLocaleString(ru ? "ru" : "en")} · #
-								{r.project}
+								<span data-private>{r.project}</span>
 							</p>
 							{summary(r)}
 							<button
@@ -361,12 +417,6 @@ export function Workspace({
 										<FolderOpen />
 										{l("Папка", "Folder")}
 									</button>
-									<button type="button" disabled>
-										ZIP
-									</button>
-									<button type="button" disabled>
-										GitHub
-									</button>
 									<button type="button" onClick={() => choose(false)}>
 										{l("Назад", "Back")}
 									</button>
@@ -375,10 +425,14 @@ export function Workspace({
 						) : project ? (
 							<article>
 								<h2>
-									{l("Папка", "Folder")} · #{project.project}
+									{l("Папка", "Folder")} ·{" "}
+									<span data-private>#{project.project}</span>
 								</h2>
 								<p>
-									Rust · {snapshot.rust}
+									{Object.entries(project.inventory ?? {})
+										.map(([lang, count]) => lang + " · " + count)
+										.join(" ") ||
+										l("Исходники", "Sources") + " · " + snapshot.sources}
 									{" "} Cargo · {snapshot.cargo}
 								</p>
 								<div className="row">
@@ -533,12 +587,30 @@ function Details({ report, ru }: { report: Report; ru: boolean }) {
 			),
 		],
 	};
+	rules["FN-LENGTH@1"] = rules["RS-LENGTH@1"];
+	rules["FLOW-AFTER-RETURN@1"] = [
+		l("Оператор после возврата", "Statement after return"),
+		l(
+			"Проверьте переходы. Предыдущий оператор завершает локальный путь. Макросы и внешние переходы не разрешены.",
+			"Check the control flow. The previous statement returns on all modeled paths. Macros and external jumps are unresolved.",
+		),
+	];
 	const title = (f: Finding) => rules[f.rule]?.[0] ?? f.rule;
-	const review =
-		picked &&
-		["RS-DEBUG-OUTPUT@1", "RS-UNSAFE-REVIEW@1", "RS-PARSE-DISCARD@1"].includes(
-			picked.rule,
-		);
+	const evidence = picked?.evidence;
+	const severity =
+		evidence?.severity === "low"
+			? l("Низкая важность", "Low severity")
+			: l("Сведения", "Info");
+	const category = {
+		security: l("Безопасность", "Security"),
+		architecture: l("Архитектура", "Architecture"),
+		quality: l("Качество", "Quality"),
+	};
+	const basis = {
+		syntax_count: l("Измерение по синтаксису", "Syntax measurement"),
+		manual_review: l("Ручная проверка", "Manual review"),
+		local_flow: l("Локальные ветви", "Local branches"),
+	};
 	const items = report.findings
 		.filter((f) =>
 			(title(f) + f.file + f.rule).toLowerCase().includes(query.toLowerCase()),
@@ -566,11 +638,11 @@ function Details({ report, ru }: { report: Report; ru: boolean }) {
 					{items.map((f) => (
 						<button
 							type="button"
-							key={f.fingerprint + f.start}
+							key={f.occurrence_id || f.fingerprint + f.start}
 							aria-pressed={picked === f}
 							onClick={() => pick(f)}
 						>
-							{title(f)} · {f.file} · {f.first}
+							{title(f)} · <span data-private>{f.file}</span> · {f.first}
 						</button>
 					))}
 				</section>
@@ -578,17 +650,22 @@ function Details({ report, ru }: { report: Report; ru: boolean }) {
 					<aside>
 						<strong>{picked.rule}</strong>
 						<p>
-							{picked.file} · {picked.first}–{picked.last}
+							<span data-private>{picked.file}</span> · {picked.first}–
+							{picked.last}
 						</p>
 						<p>
-							{review
-								? l("Сведения · ручная проверка", "Info · manual review")
+							{evidence
+								? [
+										category[evidence.category],
+										severity,
+										basis[evidence.basis],
+									].join(" · ")
 								: l(
-										"Низкая важность · высокая уверенность",
-										"Low severity · high confidence",
+										"Старый отчёт без оценки",
+										"Legacy report without assessment",
 									)}
 						</p>
-						{!review && (
+						{evidence?.basis === "syntax_count" && (
 							<strong>
 								{picked.measured} &gt; {picked.limit}
 							</strong>
@@ -651,14 +728,13 @@ function CargoView({
 								{" "}
 								{l("Совпадения", "Matches")} · {d.matches.length}
 							</p>
-							{Array.from(
-								new Map(
-									d.matches.map((a) => [`${a.id}@${a.version}`, a]),
-								).values(),
-							).map((a) => (
-								<details key={a.id + a.version}>
+							{d.matches.map((a, i) => (
+								<details
+									key={a.occurrence_id || [a.id, a.version, i].join("-")}
+								>
 									<summary>
-										{a.id} · {a.package} {a.version}
+										{a.id} · {a.package} {a.version}{" "}
+										{a.lock_id && <span data-private>#{a.lock_id}</span>}
 									</summary>
 									<p>
 										{l(

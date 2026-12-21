@@ -17,6 +17,11 @@ cd "$scratch"
 python3 - <<'PY'
 from pathlib import Path
 import json,uuid
+styles=list(Path("dist/assets").glob("*.css"))
+assert styles
+for css in styles:
+    with css.open("a") as f:
+        f.write("\n[data-private]{background:#76717f!important;color:transparent!important;text-shadow:none!important;border-radius:3px;appearance:none!important}\n")
 manifest=Path("src-tauri/Cargo.toml")
 manifest.write_text(manifest.read_text().replace("[package]","[package]\nautobins=false")+'\n[[bin]]\nname="vulnex-smoke"\npath="src/main.rs"\n')
 config=Path('src-tauri/tauri.conf.json')
@@ -35,6 +40,7 @@ src=main.read_text()
 assert src.count("app_local_data_dir()")==1
 src=src.replace('app.path().app_local_data_dir().map_err(|_| "storage")?', 'std::path::PathBuf::from(env!("VNX_SHOTS")).join("db")')
 assert "app_local_data_dir()" not in src
+src=src.replace("use tauri::{AppHandle, Manager};","use tauri::AppHandle;")
 src=src.replace("fn db(app:", "fn db(_app:")
 main.write_text(src)
 PY

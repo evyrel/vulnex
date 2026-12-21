@@ -1,19 +1,27 @@
 import { Workspace } from "./Workspace";
 import { useState, useEffect } from "react";
-import { House, History, Settings, Monitor, Moon, Sun } from "lucide-react";
+import {
+	House,
+	History,
+	ChartColumn,
+	Settings,
+	Monitor,
+	Moon,
+	Sun,
+} from "lucide-react";
 import logo from "../assets/wordmark.svg";
 import icon from "../assets/icon.svg";
 
 const dictionaries = {
 	ru: {
-		nav: ["Главная", "История", "Настройки"],
+		nav: ["Главная", "История", "Аналитика", "Настройки"],
 		theme: "Оформление",
 		themes: ["Системная", "Тёмная", "Светлая"],
 		lang: "Язык",
 		next: "Продолжить",
 	},
 	en: {
-		nav: ["Home", "History", "Settings"],
+		nav: ["Home", "History", "Analytics", "Settings"],
 		theme: "Appearance",
 		themes: ["System", "Dark", "Light"],
 		lang: "Language",
@@ -94,7 +102,7 @@ export function App() {
 		<div className="shell">
 			<nav>
 				<img src={logo} width="132" alt="VULNEX" />
-				{[House, History, Settings].map((Icon, i) => (
+				{[House, History, ChartColumn, Settings].map((Icon, i) => (
 					<button
 						type="button"
 						key={t.nav[i]}
