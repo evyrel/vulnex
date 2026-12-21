@@ -430,9 +430,9 @@ export function Workspace({
 								</h2>
 								<p>
 									{Object.entries(project.inventory ?? {})
-										.map(([lang, count]) => lang + " · " + count)
+										.map(([lang, count]) => `${lang} · ${count}`)
 										.join(" ") ||
-										l("Исходники", "Sources") + " · " + snapshot.sources}
+										`${l("Исходники", "Sources")} · ${snapshot.sources}`}
 									{" "} Cargo · {snapshot.cargo}
 								</p>
 								<div className="row">
@@ -593,6 +593,13 @@ function Details({ report, ru }: { report: Report; ru: boolean }) {
 		l(
 			"Проверьте переходы. Предыдущий оператор завершает локальный путь. Макросы и внешние переходы не разрешены.",
 			"Check the control flow. The previous statement returns on all modeled paths. Macros and external jumps are unresolved.",
+		),
+	];
+	rules["RS-INITIAL-OVERWRITE@1"] = [
+		l("Начальное значение перезаписано", "Initial value overwritten"),
+		l(
+			"Во всех рассмотренных ветвях присваивается другой литерал до чтения. Проверьте, можно ли отложить инициализацию.",
+			"All modeled paths assign a literal before reading the initial value. Check whether initialization can be delayed.",
 		),
 	];
 	const title = (f: Finding) => rules[f.rule]?.[0] ?? f.rule;

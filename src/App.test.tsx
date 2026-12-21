@@ -148,3 +148,68 @@ it("retains unsaved results and retries without submitting a report", async () =
 	expect(screen.queryByRole("alert")).toBeNull();
 	expect(vi.mocked(invoke).mock.lastCall?.[1]).not.toHaveProperty("report");
 });
+
+it("uses the last history id when fetching another page", async () => {
+	localStorage.clear();
+	localStorage.ready = "1";
+	localStorage.lang = "en";
+	const entry = (id: number) => [
+		10,
+		{
+			project: `demo-${String(id)}`,
+			status: "completed",
+			files: 1,
+			parsed: 1,
+			findings: [],
+		},
+		id,
+	];
+	vi.mocked(invoke)
+		.mockReset()
+		.mockResolvedValueOnce([6, 5, 4, 3, 2].map(entry))
+		.mockResolvedValueOnce([entry(1)]);
+	render(<App />);
+	fireEvent.click(screen.getByText("History"));
+	fireEvent.click(await screen.findByText("Load more"));
+	await screen.findByText("demo-1");
+	expect(screen.getAllByText("Open report")).toHaveLength(6);
+	expect(invoke).toHaveBeenLastCalledWith("history", {
+		clear: false,
+		before: 2,
+	});
+	expect(screen.queryByText("Load more")).toBeNull();
+});
+it("keeps analytics scoped to the selected report and project", async () => {
+	localStorage.clear();
+	localStorage.lang = "en";
+	localStorage.ready = "1";
+	const row = {
+		id: 3,
+		project: "one",
+		stamp: 10,
+		total: 2,
+		parsed: 2,
+		categories: { quality: 2 },
+		severities: { low: 2 },
+		matches: 0,
+		files: [["opaque.rs", 2]],
+		status: "completed",
+	};
+	vi.mocked(invoke)
+		.mockReset()
+		.mockResolvedValueOnce([
+			row,
+			{ ...row, id: 2, categories: { quality: 1 } },
+			{ ...row, id: 1, project: "two", categories: { quality: 9 }, files: [] },
+		]);
+	render(<App />);
+	fireEvent.click(screen.getByText("Analytics"));
+	await screen.findByText("Quality · 2");
+	fireEvent.change(screen.getByLabelText("Audit"), { target: { value: "2" } });
+	await screen.findByText("Quality · 1");
+	fireEvent.change(screen.getByLabelText("Project"), {
+		target: { value: "two" },
+	});
+	await screen.findByText("Quality · 9");
+	expect(screen.queryByText("opaque.rs")).toBeNull();
+});

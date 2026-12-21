@@ -191,3 +191,45 @@ fn separate_lock_occurrences() {
     );
     assert_ne!(c["matches"][0]["lock_id"], c["matches"][1]["lock_id"]);
 }
+
+#[test]
+fn binding_flow_requires_all_paths_and_preserves_evidence() {
+    let check = |stmt: &str| {
+        review(
+            &format!("fn run(flag:bool){{\nlet mut число:u32=1;\n{stmt}\nconsume(число);}}"),
+            ALL,
+        )
+    };
+    for stmt in [
+        "число=2;",
+        "if flag{число=2;}else{число=3;}",
+        "if flag{число=2;}else if flag{число=4;}else{число=3;}",
+    ] {
+        let r = check(stmt);
+        assert_eq!(r.parsed, 1);
+        assert_eq!(r.findings.len(), 1, "{stmt}");
+        let f = &r.findings[0];
+        assert_eq!(f.rule, "RS-INITIAL-OVERWRITE@1");
+        assert_eq!((f.first, f.last), (2, 3));
+        assert!(!serde_json::to_string(&r).unwrap().contains("число"));
+    }
+    for stmt in [
+        "if flag{число=2;}",
+        "if flag{число=2;}else{consume(число);}",
+        "число+=2;",
+        "число=число+1;",
+        "let число=2;",
+        "if flag {let mut число=2;}else{число=3;}",
+        "call();число=2;",
+        "число=read();",
+        "while flag{число=1;}",
+    ] {
+        let r = check(stmt);
+        assert_eq!(r.parsed, 1);
+        assert!(r.findings.is_empty(), "{stmt}");
+    }
+    assert_ne!(
+        check("число=2;").findings[0].fingerprint,
+        check("число=3;").findings[0].fingerprint
+    );
+}

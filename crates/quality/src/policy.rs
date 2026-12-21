@@ -78,7 +78,7 @@ pub(crate) fn evidence(rule: &str) -> Evidence {
     let (category, severity, basis) = match rule {
         "RS-DEBUG-OUTPUT@1" | "RS-UNSAFE-REVIEW@1" => (Security, Info, ManualReview),
         "RS-PARSE-DISCARD@1" => (Quality, Info, ManualReview),
-        "FLOW-AFTER-RETURN@1" => (Quality, Low, LocalFlow),
+        "FLOW-AFTER-RETURN@1" | "RS-INITIAL-OVERWRITE@1" => (Quality, Low, LocalFlow),
         "RS-MODULE-WIDTH@1" => (Architecture, Low, SyntaxCount),
         _ => (Quality, Low, SyntaxCount),
     };

@@ -1,3 +1,4 @@
+mod bindings;
 mod cargo;
 mod flow;
 mod language;
@@ -342,7 +343,7 @@ impl Snapshot {
         let mut active = None;
         let mut r = Report {
             started: now(),
-            revision: "2.0-b1".into(),
+            revision: "2.0-b2".into(),
             ignored_files: self.report.ignored_files,
             snapshot_id: self.report.snapshot_id.clone(),
             reasons: self.report.reasons.clone(),
@@ -425,6 +426,7 @@ impl Snapshot {
                     }
                     let n = cursor.node();
                     let first = n.start_position().row + 1;
+                    let mut end = n;
                     let last = n.end_position().row + 1;
                     let rule = match n.kind() {
                         kind if profile.quality
@@ -445,6 +447,14 @@ impl Snapshot {
                             Some(("FLOW-AFTER-RETURN@1", 1, 0))
                         }
                         _ if *language != Language::Rust => None,
+                        "let_declaration" if profile.quality => {
+                            if let Some(next) = bindings::overwritten(n, bytes) {
+                                end = next;
+                                Some(("RS-INITIAL-OVERWRITE@1", 1, 0))
+                            } else {
+                                policy::review(n, bytes, profile)
+                            }
+                        }
                         "parameters"
                             if profile.quality
                                 && n.parent().is_some_and(|p| p.kind() == "function_item")
@@ -467,7 +477,12 @@ impl Snapshot {
                         let mut hash = blake3::Hasher::new();
                         hash.update(file.as_bytes())
                             .update(rule.as_bytes())
-                            .update(&bytes[n.byte_range()]);
+                            .update(&bytes[n.start_byte()..end.end_byte()]);
+                        if rule == "FLOW-AFTER-RETURN@1" {
+                            if let Some(prev) = n.prev_named_sibling() {
+                                hash.update(&bytes[prev.byte_range()]);
+                            }
+                        }
                         if n.kind() == "parameters" {
                             if let Some(parent) = n.parent().filter(|p| p.kind() == "function_item")
                             {
@@ -485,9 +500,9 @@ impl Snapshot {
                             evidence: Some(policy::evidence(rule)),
                             file: file.clone(),
                             first,
-                            last,
+                            last: end.end_position().row + 1,
                             start: n.start_byte(),
-                            end: n.end_byte(),
+                            end: end.end_byte(),
                             measured,
                             limit,
                             fingerprint,

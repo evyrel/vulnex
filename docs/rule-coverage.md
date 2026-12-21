@@ -7,6 +7,7 @@ Rust syntax is parsed with tree-sitter. The checks do not expand macros, resolve
 | RS-LENGTH@1 | Quality | Function spans more than the selected number of lines | Low severity, high count confidence. Includes comments and blank lines. |
 | RS-PARAMS@1 | Quality | More than six explicit parameter nodes | Low severity, high count confidence. Excludes self and variadics. External signatures may be fixed. |
 | RS-PARSE-DISCARD@1 | Quality | Wildcard let binding of a method call named parse | Informational. A custom method may return another type. Other ways of discarding results are outside coverage. |
+| RS-INITIAL-OVERWRITE@1 | Quality | A mutable scalar initializer is overwritten before use on every modeled path through the next statement | Only simple integer, boolean or character literals and bare identifier conditions. Calls, reads, compound assignments, loops, shadowing and unknown paths stop the proof. |
 | RS-UNSAFE-REVIEW@1 | Security | Explicit unsafe block | Informational inventory for manual review. Does not evaluate invariants or classify a vulnerability. |
 | RS-DEBUG-OUTPUT@1 | Security | An invocation spelled dbg!, std::dbg! or ::std::dbg! | Informational privacy review. Does not inspect secrets or prove disclosure. Shadowing and aliases affect coverage. |
 | RS-MODULE-WIDTH@1 | Architecture | More than eight direct module declarations in one source file or declaration list | Low severity, high count confidence. Includes mutually exclusive configurations. Measures declaration count only. |

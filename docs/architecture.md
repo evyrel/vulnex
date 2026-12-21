@@ -21,3 +21,7 @@ SQLite operations share a mutex. A transaction inserts a report up to 1 MiB and 
 The language adapter selects a tree-sitter grammar by extension. A worker reuses one parser, switches grammars as needed and visits clean trees in file ID order. Local return analysis joins both branches conservatively and stops at unknown constructs. See [coverage](rule-coverage.md). The backend sends evidence metadata, admitted and parsed counts by language, excluded file counts, catalog date and size, and separate occurrence IDs for each lockfile.
 
 Analytics reads the retained history in batches under the storage mutex. Each summary belongs to one saved report. Selecting a project and timestamp displays counts for that single scan. There is no cross-scan inference.
+
+## local Rust binding analysis
+
+For an eligible mutable declaration, the initial definition reaches the adjacent statement. A direct assignment of a scalar literal to the same binding replaces it. An absent else branch preserves the initial definition. If branches disagree the joined state becomes unknown. Only a definite replacement on all modeled paths emits a diagnostic. The evidence includes the declaration and the analyzed statement. The depth limit is 16 syntax nodes. This model does not propagate across arbitrary blocks or calls.
