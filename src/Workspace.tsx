@@ -91,6 +91,7 @@ export function Workspace({
 	const [limit, change] = useState(Number(localStorage.limit) || 80);
 	const [confirm, ask] = useState(false);
 	useEffect(() => {
+		document.documentElement.scrollTop = 0;
 		if (page !== 1) setRows([]);
 		open(undefined);
 		ask(false);
@@ -215,7 +216,7 @@ export function Workspace({
 						<ChevronLeft />
 						{l("Назад", "Back")}
 					</button>
-					<article>
+					<article className="report">
 						{summary(current)}
 						<p>
 							#{current.project} ·{" "}
@@ -301,7 +302,13 @@ export function Workspace({
 								{r.project}
 							</p>
 							{summary(r)}
-							<button type="button" onClick={() => open(r)}>
+							<button
+								type="button"
+								onClick={() => {
+									document.documentElement.scrollTop = 0;
+									open(r);
+								}}
+							>
 								{l("Открыть отчёт", "Open report")}
 							</button>
 						</article>
@@ -335,7 +342,8 @@ export function Workspace({
 									{l("Папка", "Folder")} · #{project.project}
 								</h2>
 								<p>
-									Rust · {snapshot.rust}　 Cargo · {snapshot.cargo}
+									Rust · {snapshot.rust}
+									{" "} Cargo · {snapshot.cargo}
 								</p>
 								<div className="row">
 									<button type="button" onClick={() => choose(true)}>
@@ -391,7 +399,13 @@ export function Workspace({
 						{project && project.status !== "ready" && (
 							<article>
 								{summary(project)}
-								<button type="button" onClick={() => open(project)}>
+								<button
+									type="button"
+									onClick={() => {
+										document.documentElement.scrollTop = 0;
+										open(project);
+									}}
+								>
 									{l("Открыть отчёт", "Open report")}
 								</button>
 							</article>
@@ -533,8 +547,10 @@ function CargoView({
 		<section className="cargo">
 			<h2>Cargo</h2>
 			<p>
-				Cargo.toml · {d.manifests}　{l("Объявления", "Declarations")} ·{" "}
-				{d.declarations}　Cargo.lock · {d.locks}
+				Cargo.toml · {d.manifests}
+				{" "}
+				{l("Объявления", "Declarations")} · {d.declarations}
+				{" "}Cargo.lock · {d.locks}
 			</p>
 			{d.locks === 0 ? (
 				<p>
@@ -547,20 +563,31 @@ function CargoView({
 				<>
 					{profile?.architecture && (
 						<p>
-							{l("Пакеты", "Packages")} · {d.packages}　{l("Связи", "Edges")} ·{" "}
-							{d.edges}　{l("Макс. связей", "Max fan-out")} · {d.max_fanout}　
-							{l("Циклические группы", "Cyclic groups")} · {d.cycles}　
+							{l("Пакеты", "Packages")} · {d.packages}
+							{" "}
+							{l("Связи", "Edges")} · {d.edges}
+							{" "}
+							{l("Макс. связей", "Max fan-out")} · {d.max_fanout}
+							{" "}
+							{l("Циклические группы", "Cyclic groups")} · {d.cycles}
+							{" "}
 							{l("Не разрешено", "Unresolved")} · {d.unresolved}
 						</p>
 					)}
 					{profile?.dependencies && (
 						<>
 							<p>
-								{l("Сверено", "Compared")} · {d.checked}　
-								{l("Вне покрытия", "Outside coverage")} · {d.unsupported}　
+								{l("Сверено", "Compared")} · {d.checked}
+								{" "}
+								{l("Вне покрытия", "Outside coverage")} · {d.unsupported}
+								{" "}
 								{l("Совпадения", "Matches")} · {d.matches.length}
 							</p>
-							{d.matches.map((a) => (
+							{Array.from(
+								new Map(
+									d.matches.map((a) => [`${a.id}@${a.version}`, a]),
+								).values(),
+							).map((a) => (
 								<details key={a.id + a.version}>
 									<summary>
 										{a.id} · {a.package} {a.version}
@@ -570,7 +597,8 @@ function CargoView({
 											"Сверьте применимость и совместимость обновления. Граница исправления",
 											"Review applicability and compatibility. Fixed boundary",
 										)}{" "}
-										· {a.fixed}　RustSec / OSV · {a.modified.slice(0, 10)}
+										· {a.fixed}
+										{" "}RustSec / OSV · {a.modified.slice(0, 10)}
 									</p>
 								</details>
 							))}

@@ -39,6 +39,11 @@ body {
 	min-height: 100vh;
 }
 nav {
+	position: sticky;
+	top: 0;
+	align-self: start;
+	height: 100vh;
+	overflow: auto;
 	padding: 35px 14px;
 	border-right: 1px solid var(--edge);
 	background: color-mix(in srgb, var(--panel) 55%, transparent);
@@ -266,4 +271,48 @@ progress {
 }
 .cargo summary:focus-visible {
 	outline: 2px solid var(--accent);
+}
+
+.welcome header {
+	margin-bottom: 20px;
+}
+.report {
+	padding: 18px 22px;
+}
+.report p {
+	margin: 6px 0;
+}
+.report > div:first-child {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 4px 18px;
+}
+.report .results {
+	margin-top: 12px;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+.report .cargo {
+	padding: 10px 0;
+	margin: 12px 0;
+}
+.report .cargo p {
+	margin: 3px 0;
+}
+.report > div:first-child p {
+	margin: 0;
+}
+.report .results button {
+	flex-wrap: wrap;
+}
+main:has(.report) {
+	padding-top: 20px;
+}
+main:has(.report) h1 {
+	margin: 0 0 12px;
+}
+@media (max-width: 960px) {
+	.report .results {
+		grid-template-columns: 1fr;
+	}
 }

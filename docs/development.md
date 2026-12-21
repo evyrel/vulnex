@@ -9,3 +9,9 @@ For a native capture, launch the desktop build in a clean profile. Select Englis
 ## Vitest lifecycle
 
 The worker starts in the Node environment. A setup module then creates an isolated jsdom instance. This keeps DOM initialization outside the worker handshake. React components unmount after each test. The isolated worker retains its window reference until teardown to allow queued scheduler callbacks to finish. Tests do not retry failed assertions.
+
+## Native smoke test on macOS
+
+Build the frontend, run a locked workspace build to populate the Cargo cache, then run `bash tests/native/macos.sh` from a logged-in desktop with Command Line Tools and Python 3. The script creates a temporary workspace with a unique identifier, an ephemeral WebKit store and a separate SQLite directory. It compiles an instrumented binary with the same frontend and backend. The temporary picker starts at the synthetic workspace and the worker rejects other selections. The normal desktop build contains no test driver.
+
+The driver uses Cocoa to confirm the native folder panel and WebKit to operate the app controls. It checks the Cargo advisory and graph, selects the parse diagnostic, reopens a report, changes theme, clears the isolated history and verifies the empty state. It writes WebKit content snapshots to the printed temporary directory. No desktop recording or external windows are captured. Review images, remove metadata and check for personal information before committing. The temporary workspace can be removed after review.

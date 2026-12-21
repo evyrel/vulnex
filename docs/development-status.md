@@ -1,35 +1,25 @@
 # Development status
 
-## Verified code revision d1326d0
+## Current desktop milestone
 
-[Desktop checks](https://github.com/evyrel/vulnex/actions/runs/50700952840) passed on Windows 2025, Ubuntu 24.04, macOS 15 and macOS 15 Intel. Jobs run frontend lint, a component test with mocked IPC, production build, Rust formatting, strict Clippy, workspace tests and native compilation. These are build and test results only. No installer or full native interaction tests yet.
+The private project runs six Rust syntax checks and reads Cargo manifests and lockfiles. The four categories are independently selectable. See [coverage](rule-coverage.md), [the three-record catalog](advisories.md), [privacy](privacy.md) and [the execution model](architecture.md). Security entries are manual review observations. Dependency reviews are always partial.
 
-Local checks on macOS 15.8.4 Intel with Rust 1.100.1 and Node 24.24.0 included four passing Rust tests, Biome, typecheck, Vite production build and a native debug build. CoreGraphics confirmed a visible 1120 × 760 window in the initial smoke launch before the final report selection fix. Screen recording access was unavailable. See [development notes](development.md) for capture steps. Vitest workers timed out intermittently on this Mac, including on the last local retry. The revised test passed on all four CI runners. Vite warned about Lucide module directives. Clippy was verified in CI, and the redundant local run was stopped.
+[Desktop checks for 2ef78d2](https://github.com/evyrel/vulnex/actions/runs/50705567248) passed on Windows 2025, Ubuntu 24.04, macOS 15 and macOS 15 Intel. Each job ran the component tests, Biome, TypeScript and Vite, Rust formatting, strict Clippy, workspace tests and a native build. This matrix establishes build and test results only.
 
-One unoptimized synthetic run on this Mac took 1.313 seconds to load and measure 200 files containing 20,000 lines. The test executable peaked at 4,333,568 bytes RSS according to /usr/bin/time -l. This measures repeated simple functions without a webview or database. It does not predict performance on a real workspace.
+Locally on macOS 15.8.4 Intel with Rust 1.100.1 and Node 24.24.0, eight quality crate tests passed. After moving jsdom setup out of the Vitest worker handshake the original suite passed three consecutive times. Both renderer tests then passed together, including category selection and advisory details. They use mocked IPC. The production frontend build passed with the existing Lucide directive warnings. The debug app launched in a 1120 × 760 window.
 
-## Available
+The initial screenshots exposed blocked inline image URLs. Vite now emits local SVG files. WebKit captures confirmed that the brand renders without weakening the content policy.
 
-Bilingual onboarding, system/light/dark themes, local folder snapshots, background Rust quality review with cancellation, two syntax-based measurements, partial results, masked details, search, sorting, configurable line threshold and SQLite history. See [coverage](rule-coverage.md) and [privacy](privacy.md).
+## Limits and next work
 
-## Next checks and limits
+Exercise cancellation, persistence across restarts, resize and screen readers across platforms. Review filesystem races, mount points and Windows reparse behavior. There is no ZIP, GitHub input, watcher, history comparison, source viewer, online advisory update, non-Rust grammar, signed build, installer or release. License and public visibility remain pending owner decisions.
 
-Exercise native picker, cancellation, report selection, persistence across restarts and resize with a synthetic project on each OS. Verify platform icons, screen reader behavior and packaging. Review concurrent filesystem changes and Windows reparse points before accepting hostile inputs. The application is experimental.
+## Historical measurement
 
-No ZIP, GitHub input, drag and drop, watcher, history comparison, source viewer, other languages or other audit categories. No screenshots, installers, signed builds or releases. License and public visibility remain pending owner decisions.
+At d1326d0 a synthetic run on Intel macOS took 1.313 seconds to load and measure 200 files containing 20,000 lines. The test executable peaked at 4,333,568 bytes RSS. That benchmark used two checks and excluded the webview and database. It does not represent the new profiles.
 
-## UI test environment
+## Native verification
 
-Moved jsdom initialization out of the worker handshake and added component cleanup. Two consecutive local runs have passed on the project volume. The test covers the renderer with mocked IPC. A separate native smoke check is required for the system picker and SQLite.
+An instrumented Intel macOS build completed all 24 steps of tests/native/macos.sh. It used the system folder picker with the synthetic workspace, the Rust worker, the limited catalog and isolated SQLite storage. The report showed three parsed files, two Rust observations, one resolved edge and one matching advisory. Reopening the report and deleting history worked. A separate read-only query found zero remaining rows. The first driver crashed while confirming the panel and the second stalled before selecting the report. Deferring panel confirmation and scheduling webview clicks separately allowed the flow to finish.
 
-## Cargo and Rust review milestone
-
-The previous scope description above applies to d1326d0. Current builds add four syntax checks, category selection, manifest parsing, per-lockfile graph summaries and limited offline matching. Dependency coverage is always partial. See rule-coverage.md and advisories.md for exact boundaries.
-
-Biome and the production frontend build passed, with the existing Lucide directive warnings. Vitest passed three consecutive local runs on the project volume. An invalid SemVer test string was corrected to exercise the prerelease exclusion. Native UI and the final test matrix are being checked separately.
-
-## Native asset check
-
-[CI for 311acf0](https://github.com/evyrel/vulnex/actions/runs/50704634911) passed on all four runners. Eight local Rust checks passed in the quality crate. The new renderer test exercises an empty profile, dependency-only scope, partial coverage and advisory details. Both component tests passed together.
-
-The first WebKit snapshot exposed missing brand images because the bundled SVG data URLs were outside the image policy. Vite now emits local image files. The first instrumented picker attempt terminated before confirmation and requires a repeat.
+Screen inspection prompted a sticky sidebar, a scroll reset on navigation and explicit separation of graph counters. Biome, TypeScript, production frontend build and both component tests passed after layout changes.
