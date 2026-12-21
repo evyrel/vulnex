@@ -1,3 +1,4 @@
+import { Workspace } from "./Workspace";
 import { useState, useEffect } from "react";
 import { House, History, Settings, Monitor, Moon, Sun } from "lucide-react";
 import logo from "../assets/wordmark.svg";
@@ -107,7 +108,7 @@ export function App() {
 			</nav>
 			<main>
 				<h1>{t.nav[page]}</h1>
-				{page === 2 && preferences}
+				<Workspace page={page} ru={lang === "ru"} preferences={preferences} />
 			</main>
 		</div>
 	);

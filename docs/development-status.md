@@ -5,3 +5,9 @@ Bootstrap on macOS 15.8.4 Intel. Onboarding, RU/EN settings, system/light/dark t
 ## Rust quality library
 
 Three tests passed with cargo test -p quality --locked on Intel macOS. Covered positive and negative inputs, masking, moved lines, syntax errors, binary and oversized files, excluded vendor content, cancellation, symlinks and snapshot isolation. Desktop integration pending.
+
+## Desktop integration
+
+Added native folder selection, background jobs, cancellation, file counters, report details, settings and SQLite history. Frontend production compilation passed after correcting the type for byte offsets. Added a mocked IPC component test and storage test. Verification in progress. macOS screen recording permission is unavailable. See development.md for capture steps.
+
+Remaining gaps include native end-to-end testing, archive and remote inputs, watcher, drag and drop, snapshot comparison, additional languages and categories, source navigation, packaging, licensing and release verification. Treat local input as experimental.

@@ -347,3 +347,26 @@ mod tests {
         assert!(r.findings.is_empty());
     }
 }
+
+#[cfg(test)]
+mod benchmark {
+    use super::*;
+    #[test]
+    #[ignore = "synthetic throughput measurement"]
+    fn synthetic() {
+        let d = tempfile::tempdir().unwrap();
+        let source = "fn simple(n: usize) -> usize { n + 1 }\n".repeat(100);
+        for i in 0..200 {
+            std::fs::write(d.path().join(format!("module{i}.rs")), &source).unwrap();
+        }
+        let stop = AtomicBool::new(false);
+        let start = Instant::now();
+        let result = Snapshot::load(d.path(), &stop)
+            .unwrap()
+            .run(80, &stop, |_| {})
+            .unwrap();
+        assert_eq!(result.parsed, 200);
+        assert_eq!(result.status, "completed");
+        println!("200 files, 20000 lines, {:?}", start.elapsed());
+    }
+}
